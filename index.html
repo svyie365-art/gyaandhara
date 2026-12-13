@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b70">
+<title>ज्ञानधारा | हर घर तक ज्ञान की धारा</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#123b70;color:white;padding:18px 17px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:49px;height:49px;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-size:25px;background:#fff;color:#123b70}
+.brand h1{font-size:23px;margin:0}
+.brand p{font-size:11px;margin:4px 0 0;color:#e9efff}
+.welcome{padding:23px 18px 12px}
+.welcome h2{font-size:22px;margin:0 0 8px}
+.welcome p{color:#65748b;font-size:14px;line-height:1.6}
+.hero{margin:10px 16px;padding:20px;border-radius:18px;background:linear-gradient(120deg,#e2efff,#fff3df)}
+.hero h2{margin:0 0 8px;color:#123b70;font-size:20px}
+.hero p{font-size:13px;line-height:1.6;color:#45556d}
+.section{padding:18px 16px 5px}
+.section h3{font-size:17px;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:white;border-radius:15px;padding:17px 12px;box-shadow:0 3px 12px #152d5010;border:1px solid #e8edf5}
+.tile .emoji{font-size:27px}
+.tile h4{margin:9px 0 5px;font-size:15px}
+.tile p{margin:0;color:#738096;font-size:12px;line-height:1.5}
+.board{margin:10px 16px;background:white;padding:17px;border-radius:15px}
+select{width:100%;padding:13px;border:1px solid #d8e0ed;border-radius:10px;background:white;font-size:15px;margin-top:8px}
+.action{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:11px;background:#123b70;color:white;text-decoration:none;font-weight:bold}
+.note{margin:16px;padding:14px;background:#fff8e8;border-radius:12px;color:#75551c;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:22px 12px;color:#758197;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">📖</div>
+    <div>
+      <h1>ज्ञानधारा</h1>
+      <p>हर घर तक ज्ञान की धारा</p>
+    </div>
+  </div>
+</header>
+
+<section class="welcome">
+  <h2>नमस्ते विद्यार्थी! 👋</h2>
+  <p>आपकी सीखने की नई यात्रा में आपका स्वागत है। आइए, आज कुछ नया सीखते हैं।</p>
+</section>
+
+<section class="hero">
+  <h2>सीखना अब होगा आसान!</h2>
+  <p>कहानियों, उदाहरणों, खेल और आसान भाषा के साथ पढ़ाई कीजिए। हर सवाल पूछिए, हर दिन कुछ नया सीखिए।</p>
+</section>
+
+<section class="section">
+  <h3>आपकी पढ़ाई के लिए</h3>
+  <div class="grid">
+    <div class="tile">
+      <div class="emoji">🤖</div>
+      <h4>AI टीचर</h4>
+      <p>आसान भाषा में सवालों के जवाब और पढ़ाई।</p>
+    </div>
+    <div class="tile">
+      <div class="emoji">📚</div>
+      <h4>मेरी किताबें</h4>
+      <p>विषय और अध्याय के अनुसार पढ़ाई।</p>
+    </div>
+    <div class="tile">
+      <div class="emoji">✍️</div>
+      <h4>टेस्ट और क्विज</h4>
+      <p>अपनी सीखी हुई बातों का अभ्यास।</p>
+    </div>
+    <div class="tile">
+      <div class="emoji">🏆</div>
+      <h4>मेरी प्रगति</h4>
+      <p>अपनी पढ़ाई की प्रगति देखिए।</p>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h3>अपनी कक्षा चुनिए</h3>
+  <label for="classSelect">आप किस कक्षा में पढ़ते हैं?</label>
+  <select id="classSelect">
+    <option value="">कक्षा चुनें</option>
+    <option>कक्षा 1</option><option>कक्षा 2</option>
+    <option>कक्षा 3</option><option>कक्षा 4</option>
+    <option>कक्षा 5</option><option>कक्षा 6</option>
+    <option>कक्षा 7</option><option>कक्षा 8</option>
+    <option>कक्षा 9</option><option>कक्षा 10</option>
+    <option>कक्षा 11</option><option>कक्षा 12</option>
+  </select>
+  <a class="action" href="#" onclick="startLearning(event)">पढ़ाई शुरू करें</a>
+</section>
+
+<div class="note">
+  💡 <b>ज्ञानधारा का विश्वास:</b> हर बच्चा सीख सकता है। जरूरत है सही तरीके और सही मार्गदर्शन की।
+</div>
+
+<footer>© ज्ञानधारा | हर घर तक ज्ञान की धारा</footer>
+
+<script>
+function startLearning(event){
+  event.preventDefault();
+  const selected=document.getElementById('classSelect').value;
+  if(!selected){
+    alert('कृपया पहले अपनी कक्षा चुनें।');
+    return;
+  }
+  alert('आपने '+selected+' चुनी है। विषय और पाठ्यक्रम का अगला भाग जल्द तैयार होगा।');
+}
+</script>
+</body>
+</html>
