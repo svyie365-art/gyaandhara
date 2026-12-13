@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -8,108 +9,129 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
-header{background:#123b70;color:white;padding:18px 17px;border-radius:0 0 24px 24px}
+header{background:#123b70;color:white;padding:20px;border-radius:0 0 24px 24px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:49px;height:49px;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-size:25px;background:#fff;color:#123b70}
-.brand h1{font-size:23px;margin:0}
-.brand p{font-size:11px;margin:4px 0 0;color:#e9efff}
-.welcome{padding:23px 18px 12px}
-.welcome h2{font-size:22px;margin:0 0 8px}
-.welcome p{color:#65748b;font-size:14px;line-height:1.6}
-.hero{margin:10px 16px;padding:20px;border-radius:18px;background:linear-gradient(120deg,#e2efff,#fff3df)}
-.hero h2{margin:0 0 8px;color:#123b70;font-size:20px}
-.hero p{font-size:13px;line-height:1.6;color:#45556d}
-.section{padding:18px 16px 5px}
-.section h3{font-size:17px;margin:0 0 13px}
+.logo{width:52px;height:52px;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:white;font-size:27px}
+.brand h1{margin:0;font-size:25px}
+.brand p{margin:4px 0;font-size:12px}
+.welcome{padding:22px 18px}
+.welcome h2{font-size:23px}
+.welcome p{color:#65748b;line-height:1.7}
+.hero{margin:0 16px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#e2efff,#fff3df)}
+.hero h2{color:#123b70}
+.hero p{line-height:1.7;color:#45556d}
+.section{padding:20px 16px 5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:white;border-radius:15px;padding:17px 12px;box-shadow:0 3px 12px #152d5010;border:1px solid #e8edf5}
+.tile{background:white;border-radius:16px;padding:16px 12px;box-shadow:0 3px 12px #152d5010}
 .tile .emoji{font-size:27px}
-.tile h4{margin:9px 0 5px;font-size:15px}
-.tile p{margin:0;color:#738096;font-size:12px;line-height:1.5}
-.board{margin:10px 16px;background:white;padding:17px;border-radius:15px}
-select{width:100%;padding:13px;border:1px solid #d8e0ed;border-radius:10px;background:white;font-size:15px;margin-top:8px}
-.action{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:11px;background:#123b70;color:white;text-decoration:none;font-weight:bold}
-.note{margin:16px;padding:14px;background:#fff8e8;border-radius:12px;color:#75551c;font-size:12px;line-height:1.6}
-footer{text-align:center;padding:22px 12px;color:#758197;font-size:11px}
+.tile h3{font-size:16px}
+.tile p{font-size:12px;color:#738096;line-height:1.5}
+.board{margin:18px 16px;background:white;padding:18px;border-radius:16px}
+label{display:block;margin-top:15px;font-size:14px;font-weight:bold}
+select{width:100%;padding:13px;border:1px solid #d8e0ed;border-radius:10px;background:white;font-size:15px;margin-top:8px;color:#172b4d}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:#123b70;color:white;font-size:16px;font-weight:bold;margin-top:18px}
+.note{margin:16px;padding:15px;background:#fff8e8;border-radius:12px;color:#75551c;font-size:13px;line-height:1.7}
+#result{display:none;margin:16px;padding:16px;background:#e8f5ed;border-radius:12px;line-height:1.7}
+footer{text-align:center;padding:22px;color:#758197;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div class="logo">📖</div>
-    <div>
-      <h1>ज्ञानधारा</h1>
-      <p>हर घर तक ज्ञान की धारा</p>
-    </div>
-  </div>
+<div class="brand">
+<div class="logo">📖</div>
+<div>
+<h1>ज्ञानधारा</h1>
+<p>हर घर तक ज्ञान की धारा</p>
+</div>
+</div>
 </header>
 
 <section class="welcome">
-  <h2>नमस्ते विद्यार्थी! 👋</h2>
-  <p>आपकी सीखने की नई यात्रा में आपका स्वागत है। आइए, आज कुछ नया सीखते हैं।</p>
+<h2>नमस्ते विद्यार्थी! 👋</h2>
+<p>आपकी सीखने की नई यात्रा में आपका स्वागत है। आइए, आज कुछ नया सीखते हैं।</p>
 </section>
 
 <section class="hero">
-  <h2>सीखना अब होगा आसान!</h2>
-  <p>कहानियों, उदाहरणों, खेल और आसान भाषा के साथ पढ़ाई कीजिए। हर सवाल पूछिए, हर दिन कुछ नया सीखिए।</p>
+<h2>सीखना अब होगा आसान!</h2>
+<p>कहानियों, उदाहरणों, खेल और आसान भाषा के साथ पढ़ाई कीजिए। हर सवाल पूछिए, हर दिन कुछ नया सीखिए।</p>
 </section>
 
 <section class="section">
-  <h3>आपकी पढ़ाई के लिए</h3>
-  <div class="grid">
-    <div class="tile">
-      <div class="emoji">🤖</div>
-      <h4>AI टीचर</h4>
-      <p>आसान भाषा में सवालों के जवाब और पढ़ाई।</p>
-    </div>
-    <div class="tile">
-      <div class="emoji">📚</div>
-      <h4>मेरी किताबें</h4>
-      <p>विषय और अध्याय के अनुसार पढ़ाई।</p>
-    </div>
-    <div class="tile">
-      <div class="emoji">✍️</div>
-      <h4>टेस्ट और क्विज</h4>
-      <p>अपनी सीखी हुई बातों का अभ्यास।</p>
-    </div>
-    <div class="tile">
-      <div class="emoji">🏆</div>
-      <h4>मेरी प्रगति</h4>
-      <p>अपनी पढ़ाई की प्रगति देखिए।</p>
-    </div>
-  </div>
+<h3>आपकी पढ़ाई के लिए</h3>
+<div class="grid">
+<div class="tile"><div class="emoji">🤖</div><h3>AI टीचर</h3><p>आसान भाषा में सवालों के जवाब और पढ़ाई।</p></div>
+<div class="tile"><div class="emoji">📚</div><h3>मेरी किताबें</h3><p>विषय और अध्याय के अनुसार पढ़ाई।</p></div>
+<div class="tile"><div class="emoji">✍️</div><h3>टेस्ट और क्विज</h3><p>सीखी हुई बातों का अभ्यास।</p></div>
+<div class="tile"><div class="emoji">🏆</div><h3>मेरी प्रगति</h3><p>अपनी पढ़ाई की प्रगति देखिए।</p></div>
+</div>
 </section>
 
 <section class="board">
-  <h3>अपनी कक्षा चुनिए</h3>
-  <label for="classSelect">आप किस कक्षा में पढ़ते हैं?</label>
-  <select id="classSelect">
-    <option value="">कक्षा चुनें</option>
-    <option>कक्षा 1</option><option>कक्षा 2</option>
-    <option>कक्षा 3</option><option>कक्षा 4</option>
-    <option>कक्षा 5</option><option>कक्षा 6</option>
-    <option>कक्षा 7</option><option>कक्षा 8</option>
-    <option>कक्षा 9</option><option>कक्षा 10</option>
-    <option>कक्षा 11</option><option>कक्षा 12</option>
-  </select>
-  <a class="action" href="#" onclick="startLearning(event)">पढ़ाई शुरू करें</a>
+<h3>अपनी पढ़ाई चुनिए</h3>
+
+<label for="boardSelect">अपना शिक्षा बोर्ड चुनिए</label>
+<select id="boardSelect">
+<option value="">बोर्ड चुनें</option>
+<option>बिहार बोर्ड (BSEB)</option>
+<option>CBSE</option>
+<option>ICSE</option>
+<option>ISC</option>
+<option>UP Board</option>
+<option>झारखंड बोर्ड (JAC)</option>
+<option>मध्य प्रदेश बोर्ड</option>
+<option>राजस्थान बोर्ड</option>
+<option>महाराष्ट्र बोर्ड</option>
+<option>पश्चिम बंगाल बोर्ड</option>
+<option>NIOS</option>
+<option>अन्य बोर्ड</option>
+</select>
+
+<label for="classSelect">अपनी कक्षा चुनिए</label>
+<select id="classSelect">
+<option value="">कक्षा चुनें</option>
+<option>कक्षा 1</option>
+<option>कक्षा 2</option>
+<option>कक्षा 3</option>
+<option>कक्षा 4</option>
+<option>कक्षा 5</option>
+<option>कक्षा 6</option>
+<option>कक्षा 7</option>
+<option>कक्षा 8</option>
+<option>कक्षा 9</option>
+<option>कक्षा 10</option>
+<option>कक्षा 11</option>
+<option>कक्षा 12</option>
+</select>
+
+<button onclick="startLearning()">पढ़ाई शुरू करें</button>
 </section>
 
+<div id="result"></div>
+
 <div class="note">
-  💡 <b>ज्ञानधारा का विश्वास:</b> हर बच्चा सीख सकता है। जरूरत है सही तरीके और सही मार्गदर्शन की।
+💡 <b>ज्ञानधारा का विश्वास:</b> हर बच्चा सीख सकता है। जरूरत है सही तरीके और सही मार्गदर्शन की।
 </div>
 
 <footer>© ज्ञानधारा | हर घर तक ज्ञान की धारा</footer>
 
 <script>
-function startLearning(event){
-  event.preventDefault();
-  const selected=document.getElementById('classSelect').value;
-  if(!selected){
-    alert('कृपया पहले अपनी कक्षा चुनें।');
-    return;
-  }
-  alert('आपने '+selected+' चुनी है। विषय और पाठ्यक्रम का अगला भाग जल्द तैयार होगा।');
+function startLearning(){
+const board=document.getElementById('boardSelect').value;
+const studentClass=document.getElementById('classSelect').value;
+const result=document.getElementById('result');
+
+if(!board){
+alert('कृपया अपना बोर्ड चुनें।');
+return;
+}
+if(!studentClass){
+alert('कृपया अपनी कक्षा चुनें।');
+return;
+}
+
+result.style.display='block';
+result.innerHTML='<b>आपका चयन सफल रहा!</b><br>बोर्ड: '+board+'<br>कक्षा: '+studentClass+'<br><br>अब इस बोर्ड और कक्षा का सही पाठ्यक्रम जोड़ने का अगला चरण बाकी है।';
+result.scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
