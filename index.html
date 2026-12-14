@@ -1,315 +1,171 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#101c3b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7ff">
 <title>ज्ञानधारा | हर घर तक ज्ञान की धारा</title>
-
 <style>
-:root{
- --navy:#101c3b;
- --blue:#526df5;
- --purple:#8055e9;
- --green:#16a36a;
- --orange:#ff9c45;
- --pink:#ed6b9b;
- --bg:#f4f6fc;
- --white:#fff;
- --text:#1b2440;
- --muted:#78829a;
- --line:#e9ecf4;
-}
+:root{--ink:#17213d;--muted:#75809a;--blue:#5268e8;--purple:#8054df;--green:#159765;--orange:#f2a044;--pink:#dc6797;--bg:#f4f6fc;--line:#e8ebf3;--white:#fff}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,"Noto Sans Devanagari",sans-serif;
- padding-bottom:90px;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;padding-bottom:86px}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.app-header{
- background:var(--navy);color:white;
- padding:20px 18px 24px;
- border-radius:0 0 25px 25px;
-}
-.topline{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:.3px}
-.tagline{font-size:11px;color:#c9d5f7;margin-top:4px}
-.avatar{
- width:42px;height:42px;border-radius:50%;
- background:#344875;display:grid;place-items:center;font-size:21px
-}
-.welcome{margin-top:24px}
-.welcome h2{margin:0 0 7px;font-size:23px}
-.welcome p{margin:0;color:#c8d2ed;font-size:13px}
-.header-stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;margin-top:22px
-}
-.header-stat{
- background:#ffffff16;border:1px solid #ffffff1c;
- padding:12px 8px;border-radius:14px;text-align:center
-}
-.header-stat b{display:block;font-size:20px}
-.header-stat span{font-size:11px;color:#d4def7}
-main{max-width:700px;margin:auto;padding:14px}
+button{border:0;cursor:pointer}
+main{max-width:720px;margin:auto;padding:14px}
+.greeting{max-width:720px;margin:auto;padding:25px 20px 12px}
+.greeting h1{font-size:25px;line-height:1.35;margin:0;font-weight:850;letter-spacing:-.4px}
+.greeting p{font-size:13px;color:var(--muted);margin:7px 0 0}
 .page{display:none}
 .page.active{display:block}
-.section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin:18px 2px 12px
-}
-.section-head h2{font-size:19px;margin:0}
-.section-head small{color:var(--muted)}
-.card{
- background:white;border-radius:19px;
- padding:17px;margin:12px 0;
- border:1px solid var(--line);
- box-shadow:0 5px 18px #18274b08
-}
-.card h3{margin:0 0 10px;font-size:17px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 12px}
+.head h2{font-size:19px;margin:0}
+.head small{font-size:11px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #26365d08}
+.card h3{font-size:16px;margin:0 0 9px}
 .card p{line-height:1.65}
-.muted{color:var(--muted);font-size:12px;line-height:1.6}
-.hero-card{
- background:linear-gradient(120deg,#536df4,#8055e9);
- color:white;border-radius:21px;padding:20px;
- margin:12px 0
-}
-.hero-card h2{margin:0 0 8px;font-size:21px}
-.hero-card p{font-size:13px;color:#f0edff}
-.hero-card button{background:white;color:#514ed2}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:11px
-}
-.feature{
- border-radius:18px;padding:16px;min-height:122px;
- border:1px solid transparent
-}
-.feature .emoji{font-size:28px}
-.feature h3{font-size:15px;margin:10px 0 4px}
-.feature p{font-size:11px;margin:0;line-height:1.5}
-.blue{background:#e9edff;color:#354dc4}
-.green{background:#e2f7ed;color:#147b4e}
-.orange{background:#fff0df;color:#ad641b}
-.pink{background:#ffeaf2;color:#b84d78}
-.purple{background:#f0eaff;color:#7147bd}
-.teal{background:#e1f6f7;color:#217c83}
-.btn{
- display:inline-block;padding:12px 16px;border-radius:12px;
- background:var(--blue);color:white;font-weight:bold;
- font-size:13px
-}
-.btn.green-btn{background:var(--green)}
-.btn.light{background:#edf0ff;color:#354dc4}
-.btn.dark{background:var(--navy)}
-.btn.orange-btn{background:#ff9c45;color:#402800}
+.hero{padding:21px;border-radius:22px;color:white;background:linear-gradient(120deg,#536df0,#8253df);margin:8px 0 18px}
+.hero h2{font-size:21px;margin:0 0 8px}
+.hero p{font-size:13px;line-height:1.65;color:#f1edff;margin:0 0 15px}
+.btn{padding:12px 15px;border-radius:12px;background:var(--blue);color:white;font-size:13px;font-weight:700}
+.btn.white{background:white;color:#514bc5}
+.btn.light{background:#edf0ff;color:#4053c8}
+.btn.green{background:var(--green)}
+.btn.orange{background:var(--orange);color:#422800}
 .btn.full{width:100%;margin-top:8px}
-button:disabled{opacity:.45;cursor:not-allowed}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
-input,select,textarea{
- width:100%;padding:13px;border:1px solid var(--line);
- border-radius:12px;background:#fbfcff;color:var(--text);
- outline:none
-}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature{min-height:118px;border-radius:17px;padding:15px;text-align:left;border:1px solid transparent}
+.feature .ico{font-size:26px}
+.feature b{display:block;margin:9px 0 4px;font-size:14px}
+.feature small{font-size:11px;line-height:1.45}
+.fblue{background:#e9edff;color:#354bc0}
+.fgreen{background:#e2f7ed;color:#14784d}
+.forange{background:#fff0df;color:#a96016}
+.fpink{background:#ffeaf2;color:#a94570}
+.fpurple{background:#f0eaff;color:#7046b8}
+.fteal{background:#e1f6f7;color:#217b82}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+.notice{background:#fff5df;color:#76541c;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcff;color:var(--ink);outline:none}
 textarea{min-height:90px;resize:vertical}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-card{padding:14px;border-radius:15px;background:#f4f6ff}
-.stat-card b{font-size:23px;color:var(--blue);display:block}
-.stat-card span{font-size:12px;color:var(--muted)}
-.progress{height:9px;background:#e9edf6;border-radius:20px;overflow:hidden}
-.progress span{height:100%;display:block;background:var(--green)}
-.notice{padding:12px;border-radius:12px;background:#fff5df;color:#79551c;font-size:12px;line-height:1.6}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#fff;border-top:1px solid var(--line);
- display:grid;grid-template-columns:repeat(5,1fr);
- padding:9px 4px max(9px,env(safe-area-inset-bottom));
- z-index:10
-}
-.nav-item{
- background:transparent;color:#8b94a9;
- display:flex;flex-direction:column;align-items:center;
- gap:4px;font-size:10px;padding:4px 0
-}
-.nav-item span{font-size:21px}
-.nav-item.active{color:var(--blue);font-weight:bold}
-.quiz-option{
- width:100%;text-align:left;padding:13px;margin:6px 0;
- background:#f3f5fb;color:var(--text);
- border:2px solid transparent;border-radius:12px
-}
-.quiz-option.selected{border-color:var(--blue)}
-.quiz-option.correct{background:#e2f8eb;border-color:var(--green)}
-.quiz-option.wrong{background:#ffeded;border-color:#d94343}
-.feedback{padding:12px;border-radius:12px;margin:10px 0;font-size:13px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f4f6ff;border-radius:14px;padding:14px}
+.stat b{font-size:23px;color:var(--blue);display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.bar{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green);width:0}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.bottom{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 3px max(8px,env(safe-area-inset-bottom))}
+.nav{background:transparent;color:#8a93a8;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;padding:3px}
+.nav span{font-size:21px}
+.nav.active{color:var(--blue);font-weight:800}
+.option{width:100%;text-align:left;background:#f2f4fa;color:var(--ink);border:2px solid transparent;border-radius:11px;padding:12px;margin:6px 0}
+.option.selected{border-color:var(--blue)}
+.option.correct{background:#e2f8eb;border-color:var(--green)}
+.option.wrong{background:#ffeded;border-color:#d94343}
+.feedback{padding:12px;border-radius:11px;font-size:13px;line-height:1.6;margin:10px 0}
 .good{background:#e2f8eb;color:#08683d}
 .bad{background:#ffeded;color:#a52222}
-.game-board{
- background:linear-gradient(#c7eaff,#e3f8d7);
- border-radius:18px;padding:13px
-}
-.game-grid{
- display:grid;grid-template-columns:repeat(5,1fr);
- gap:7px;margin:12px 0
-}
-.cell{
- min-height:49px;background:#fff8d9;border-radius:10px;
- display:grid;place-items:center;font-size:23px
-}
+.gameboard{background:linear-gradient(#c7eaff,#e4f8d7);padding:13px;border-radius:16px}
+.gamegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.cell{min-height:48px;background:#fff8d9;border-radius:10px;display:grid;place-items:center;font-size:22px}
 .cell.player{background:#d9e4ff}
-.controls{display:flex;justify-content:center;gap:9px;margin:7px}
-.controls button{width:55px;height:45px;border-radius:12px}
-.divider{height:1px;background:var(--line);margin:14px 0}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:11px}
-@media(min-width:650px){
- main{padding:20px}
- .app-header{padding-left:max(20px,calc((100% - 660px)/2))}
-}
+.controls{display:flex;justify-content:center;gap:8px;margin:7px}
+.controls button{width:54px;height:44px;border-radius:11px;background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.item{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.item:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){main,.greeting{padding-left:22px;padding-right:22px}}
 </style>
 </head>
-
 <body>
 
-<header class="app-header">
- <div class="topline">
-  <div>
-   <div class="logo">📘 ज्ञानधारा</div>
-   <div class="tagline">हर घर तक ज्ञान की धारा</div>
-  </div>
-  <div class="avatar">👨‍🎓</div>
- </div>
- <div class="welcome">
-  <h2>नमस्ते विद्यार्थी! 👋</h2>
-  <p>आज कुछ नया सीखें और अपना ज्ञान बढ़ाएँ।</p>
- </div>
- <div class="header-stats">
-  <div class="header-stat"><b id="headerClasses">0</b><span>पूरी क्लास</span></div>
-  <div class="header-stat"><b id="headerAttendance">0</b><span>अटेंडेंस</span></div>
-  <div class="header-stat"><b id="headerScore">0</b><span>क्विज अंक</span></div>
- </div>
+<header class="greeting">
+ <h1 id="greetingTitle">नमस्ते, विद्यार्थी! 👋</h1>
+ <p id="greetingSub">आज आप क्या नया सीखना चाहेंगे?</p>
 </header>
 
 <main>
 
-<!-- HOME -->
 <section class="page active" id="home">
- <div class="hero-card">
-  <h2>आपका Learning सफर शुरू करें! 🚀</h2>
-  <p>सीखें, समझें, अभ्यास करें और अपने लक्ष्य तक पहुँचें।</p>
-  <button class="btn" onclick="showPage('study')">अभी पढ़ाई करें →</button>
+ <div class="hero">
+  <h2>आज सीखने का नया दिन है! ✨</h2>
+  <p>सीखें, समझें, अभ्यास करें और अपनी गति से आगे बढ़ें। पढ़ाई के बीच छोटे ब्रेक लेना भी याद रखें।</p>
+  <button class="btn white" onclick="showPage('study')">पढ़ाई शुरू करें →</button>
  </div>
 
- <div class="section-head"><h2>आज का लक्ष्य</h2><small id="todayDate"></small></div>
+ <div class="head"><h2>आज का लक्ष्य</h2><small id="todayDate"></small></div>
  <div class="card">
-  <p>📚 कम-से-कम एक पूरी क्लास पूरी करें।</p>
-  <div id="homeProgress"></div>
-  <div class="progress"><span id="dailyProgress" style="width:0%"></span></div>
-  <p class="muted" id="dailyMessage">आज की पढ़ाई शुरू करें।</p>
+  <div class="row"><b>📚 कम-से-कम एक पूरी क्लास</b><span id="todayClassLabel" class="muted">बाकी</span></div>
+  <div class="bar" style="margin:12px 0"><span id="dailyBar"></span></div>
+  <p class="muted" id="dailyText">आज एक क्लास पूरी करें।</p>
+  <div class="rule"></div>
+  <div class="row"><b>📅 आज की अटेंडेंस</b><span id="todayAttendanceLabel" class="muted">बाकी</span></div>
+  <button class="btn green full" onclick="showPage('attendance')">अटेंडेंस देखें</button>
  </div>
 
- <div class="section-head"><h2>Learning Zone</h2><small>आपके लिए</small></div>
+ <div class="head"><h2>आपकी Learning Zone</h2><small>सीखें और आगे बढ़ें</small></div>
  <div class="grid">
-  <button class="feature blue" onclick="showPage('study')">
-   <div class="emoji">📚</div><h3>मेरी पढ़ाई</h3><p>बोर्ड और अध्याय चुनें</p>
-  </button>
-  <button class="feature green" onclick="showPage('quiz')">
-   <div class="emoji">📝</div><h3>क्विज टेस्ट</h3><p>अपनी तैयारी जाँचें</p>
-  </button>
-  <button class="feature orange" onclick="showPage('game')">
-   <div class="emoji">🎮</div><h3>गेम वर्ल्ड</h3><p>खेलकर सीखें</p>
-  </button>
-  <button class="feature pink" onclick="showPage('attendance')">
-   <div class="emoji">📅</div><h3>अटेंडेंस</h3><p>दैनिक उपस्थिति</p>
-  </button>
-  <button class="feature purple" onclick="showPage('parent')">
-   <div class="emoji">👨‍👩‍👧</div><h3>पेरेंट्स</h3><p>पढ़ाई की रिपोर्ट</p>
-  </button>
-  <button class="feature teal" onclick="showPage('account')">
-   <div class="emoji">👤</div><h3>मेरा अकाउंट</h3><p>सदस्यता और जानकारी</p>
-  </button>
+  <button class="feature fblue" onclick="showPage('study')"><span class="ico">📚</span><b>मेरी पढ़ाई</b><small>बोर्ड, कक्षा, विषय और अध्याय</small></button>
+  <button class="feature fgreen" onclick="showPage('quiz')"><span class="ico">📝</span><b>टेस्ट और क्विज</b><small>अध्याय के प्रश्नों का अभ्यास</small></button>
+  <button class="feature forange" onclick="showPage('game')"><span class="ico">🎮</span><b>गेम वर्ल्ड</b><small>मिशन और सीखने वाले खेल</small></button>
+  <button class="feature fpink" onclick="showPage('ai')"><span class="ico">🤖</span><b>AI टीचर</b><small>AI सुविधा का सेक्शन</small></button>
+  <button class="feature fpurple" onclick="showPage('parent')"><span class="ico">👨‍👩‍👧</span><b>पेरेंट्स</b><small>प्रगति और रविवार की समीक्षा</small></button>
+  <button class="feature fteal" onclick="showPage('teacher')"><span class="ico">👩‍🏫</span><b>टीचर कॉर्नर</b><small>घोषणाएँ और क्लास जानकारी</small></button>
  </div>
 
- <div class="section-head"><h2>ज्ञानधारा नियम</h2></div>
+ <div class="head"><h2>ज्ञानधारा के नियम</h2></div>
  <div class="card">
-  <p>🕓 अटेंडेंस: सुबह 4 बजे से रात 12 बजे तक।</p>
-  <p>📖 पढ़ाई: दिन में किसी भी समय।</p>
-  <p>🎯 रोज कम-से-कम एक पूरी क्लास।</p>
-  <p>👨‍👩‍👧 हर रविवार पेरेंट्स रिपोर्ट समीक्षा।</p>
+  <div class="item">🕓 अटेंडेंस: सुबह 4:00 बजे से रात 12:00 बजे तक।</div>
+  <div class="item">📖 पढ़ाई दिन में किसी भी समय की जा सकती है।</div>
+  <div class="item">🎯 रोज कम-से-कम एक पूरी क्लास पूरी करनी है।</div>
+  <div class="item">👨‍👩‍👧 हर रविवार पेरेंट्स रिपोर्ट की समीक्षा करेंगे।</div>
  </div>
 </section>
 
-<!-- STUDY -->
 <section class="page" id="study">
- <div class="section-head"><h2>📚 मेरी पढ़ाई</h2></div>
+ <div class="head"><h2>📚 मेरी पढ़ाई</h2></div>
  <div class="card">
-  <label>बोर्ड चुनें</label>
+  <label>शिक्षा बोर्ड</label>
   <select id="board">
-   <option>Bihar Board (BSEB)</option>
-   <option>CBSE</option>
-   <option>ICSE</option>
-   <option>UP Board</option>
-   <option>Jharkhand Board (JAC)</option>
-   <option>MP Board</option>
-   <option>Rajasthan Board</option>
-   <option>Maharashtra Board</option>
-   <option>West Bengal Board</option>
-   <option>NIOS</option>
-   <option>अन्य बोर्ड</option>
+   <option>Bihar Board (BSEB)</option><option>CBSE</option><option>ICSE</option><option>UP Board</option><option>Jharkhand Board (JAC)</option><option>MP Board</option><option>Rajasthan Board</option><option>Maharashtra Board</option><option>West Bengal Board</option><option>NIOS</option><option>अन्य बोर्ड</option>
   </select>
-
   <label>कक्षा</label>
   <select id="className">
-   <option>कक्षा 1</option><option>कक्षा 2</option>
-   <option>कक्षा 3</option><option>कक्षा 4</option>
-   <option>कक्षा 5</option><option>कक्षा 6</option>
-   <option>कक्षा 7</option><option>कक्षा 8</option>
-   <option>कक्षा 9</option><option>कक्षा 10</option>
-   <option>कक्षा 11</option><option>कक्षा 12</option>
+   <option>कक्षा 1</option><option>कक्षा 2</option><option>कक्षा 3</option><option>कक्षा 4</option><option>कक्षा 5</option><option>कक्षा 6</option><option>कक्षा 7</option><option>कक्षा 8</option><option>कक्षा 9</option><option>कक्षा 10</option><option>कक्षा 11</option><option>कक्षा 12</option>
   </select>
-
   <label>विषय</label>
-  <select id="subject" onchange="loadChapters()">
-   <option>विज्ञान</option><option>गणित</option>
-   <option>इतिहास</option><option>भूगोल</option>
-   <option>हिंदी</option><option>अंग्रेजी</option>
-  </select>
-
-  <label>अध्याय</label>
-  <select id="chapter" onchange="showChapter()"></select>
-  <div class="divider"></div>
-  <div id="chapterContent" class="notice"></div>
-  <button class="btn full" onclick="completeClass()">क्लास पूरी करें ✓</button>
-  <button class="btn light full" onclick="showPage('quiz')">इस अध्याय का क्विज दें</button>
+  <select id="subject"><option>विज्ञान</option><option>गणित</option><option>इतिहास</option><option>भूगोल</option><option>हिंदी</option><option>अंग्रेजी</option></select>
+  <label>अध्याय</label><select id="chapter"></select>
+  <div class="rule"></div>
+  <div id="chapterContent" class="notice">अध्याय चुनें।</div>
+  <button class="btn full" onclick="startLesson()">क्लास शुरू करें</button>
+  <div id="lessonArea"></div>
+  <button class="btn light full" onclick="showPage('quiz')">इस अध्याय का क्विज खोलें</button>
  </div>
- <div class="card">
-  <h3>मेरी पूरी की गई क्लास</h3>
-  <div id="classHistory"></div>
- </div>
+ <div class="card"><h3>मेरी पूरी की गई क्लास</h3><div id="classHistory"></div></div>
 </section>
 
-<!-- QUIZ -->
 <section class="page" id="quiz">
- <div class="section-head"><h2>📝 अध्याय क्विज</h2></div>
+ <div class="head"><h2>📝 टेस्ट और क्विज</h2></div>
  <div class="card">
-  <p class="muted">क्विज केवल उपलब्ध अध्याय के प्रश्न बैंक से चलेगा।</p>
-  <div id="quizInfo"></div>
-  <div id="quizArea" class="empty">क्विज शुरू करने के लिए अध्याय चुनें।</div>
+  <p class="muted">प्रश्न चुने हुए बोर्ड, कक्षा, विषय और अध्याय के अनुसार ही दिखाए जाएँगे। जिस अध्याय का सत्यापित प्रश्न बैंक उपलब्ध नहीं है, उसका टेस्ट नहीं खुलेगा।</p>
+  <div id="quizInfo" class="muted"></div><div id="quizArea" class="muted">पहले पढ़ाई में अध्याय चुनें।</div>
  </div>
 </section>
 
-<!-- GAME -->
 <section class="page" id="game">
- <div class="section-head"><h2>🎮 Game World</h2></div>
+ <div class="head"><h2>🎮 गेम वर्ल्ड</h2></div>
  <div class="card">
   <h3>ज्ञानधारा Adventure</h3>
-  <p class="muted">खिलाड़ी को चलाकर सितारे इकट्ठा करें।</p>
-  <div class="game-board">
-   <b>मिशन: तीन सितारे इकट्ठा करें ⭐</b>
-   <div class="game-grid" id="gameGrid"></div>
-   <b id="gameMessage">सितारे इकट्ठा करके मिशन पूरा करें।</b>
+  <p class="muted">खिलाड़ी को चलाकर तीन सितारे इकट्ठा करें।</p>
+  <div class="gameboard">
+   <b>मिशन: सितारे इकट्ठा करें ⭐</b>
+   <div class="gamegrid" id="gameGrid"></div>
+   <b id="gameMessage">0/3 सितारे</b>
   </div>
   <div class="controls"><button onclick="movePlayer(0,-1)">⬆️</button></div>
   <div class="controls">
@@ -318,161 +174,210 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:11px}
    <button onclick="movePlayer(1,0)">➡️</button>
   </div>
   <button class="btn light full" onclick="resetGame()">नया मिशन</button>
-  <p class="muted">यह शुरुआती गेम डेमो है। इसमें अभी पाठ्यक्रम आधारित मिशन नहीं जुड़े हैं।</p>
+  <div class="rule"></div>
+  <h3>आगे आने वाले गेम मोड</h3>
+  <div class="item">🧩 मिलान पहेली — अध्याय के शब्द और अर्थ मिलाना</div>
+  <div class="item">🔬 विज्ञान खोज — अध्याय आधारित खोज गतिविधि</div>
+  <div class="item">🏁 गणित रेस — हल करके रास्ता खोलना</div>
+  <p class="muted">ऊपर का Adventure अभी स्वतंत्र गेम डेमो है; पाठ्यक्रम से जुड़े मिशन सामग्री तैयार होने के बाद जोड़े जाएँगे।</p>
  </div>
 </section>
 
-<!-- ATTENDANCE -->
 <section class="page" id="attendance">
- <div class="section-head"><h2>📅 मेरी अटेंडेंस</h2></div>
+ <div class="head"><h2>📅 मेरी अटेंडेंस</h2></div>
  <div class="card">
-  <div style="font-size:35px">🕓</div>
+  <div style="font-size:34px">🕓</div>
   <h3>दैनिक उपस्थिति</h3>
-  <p>अटेंडेंस सुबह 4:00 बजे से रात 12:00 बजे तक उपलब्ध है।</p>
-  <div class="notice">हर दिन केवल एक बार अटेंडेंस दर्ज होगी। रोज कम-से-कम एक पूरी क्लास करना भी जरूरी है।</div>
-  <div class="divider"></div>
+  <p>सुबह 4:00 बजे से रात 12:00 बजे तक। रात 12 बजे के बाद उस दिन की अटेंडेंस बंद हो जाएगी।</p>
+  <div class="notice">हर दिन एक बार अटेंडेंस। साथ में कम-से-कम एक पूरी क्लास भी पूरी करनी है। पढ़ाई का समय पूरे दिन खुला है।</div>
+  <div class="rule"></div>
   <div id="attendanceInfo"></div>
-  <button class="btn green-btn full" id="attendanceButton" onclick="markAttendance()">आज की अटेंडेंस लगाएँ</button>
+  <button class="btn green full" id="attendanceButton" onclick="markAttendance()">आज की अटेंडेंस लगाएँ</button>
  </div>
+ <div class="card"><h3>अटेंडेंस रिकॉर्ड</h3><div id="attendanceHistory"></div></div>
+</section>
+
+<section class="page" id="ai">
+ <div class="head"><h2>🤖 AI टीचर</h2></div>
  <div class="card">
-  <h3>अटेंडेंस रिकॉर्ड</h3>
-  <div id="attendanceHistory"></div>
+  <h3>आपका डिजिटल शिक्षक</h3>
+  <p>यहाँ विद्यार्थी अपने चुने हुए अध्याय के बारे में सवाल पूछ सकेंगे और आसान भाषा में समझ सकेंगे।</p>
+  <label>अपना सवाल लिखें</label>
+  <textarea id="aiQuestion" placeholder="जैसे: इस अध्याय का मुख्य विचार समझाइए..."></textarea>
+  <button class="btn full" onclick="askAI()">सवाल भेजें</button>
+  <div id="aiReply" class="notice" style="margin-top:12px">AI टीचर का वास्तविक AI कनेक्शन अभी जोड़ा नहीं गया है। सवाल अभी सर्वर पर नहीं भेजा जाएगा।</div>
+  <p class="muted">बच्चों के लिए AI जवाब देने हेतु सुरक्षित सर्वर कनेक्शन, सामग्री फ़िल्टर और जाँच जरूरी है।</p>
  </div>
 </section>
 
-<!-- PARENT -->
 <section class="page" id="parent">
- <div class="section-head"><h2>👨‍👩‍👧 पेरेंट्स डैशबोर्ड</h2></div>
+ <div class="head"><h2>👨‍👩‍👧 पेरेंट्स डैशबोर्ड</h2></div>
  <div class="card">
-  <p class="muted">बच्चे की पढ़ाई का डेमो रिकॉर्ड।</p>
-  <div class="stat-grid">
-   <div class="stat-card"><b id="parentClasses">0</b><span>पूरी क्लास</span></div>
-   <div class="stat-card"><b id="parentScore">0</b><span>क्विज अंक</span></div>
-   <div class="stat-card"><b id="parentAttendance">0</b><span>अटेंडेंस</span></div>
-   <div class="stat-card"><b id="parentGames">0</b><span>गेम मिशन</span></div>
+  <p class="muted">इस डिवाइस पर सेव डेमो प्रगति। असली साझा रिपोर्ट के लिए सुरक्षित अभिभावक अकाउंट और ऑनलाइन डेटाबेस जरूरी है।</p>
+  <div class="stats">
+   <div class="stat"><b id="parentClasses">0</b><span>पूरी क्लास</span></div>
+   <div class="stat"><b id="parentScore">0</b><span>क्विज अंक</span></div>
+   <div class="stat"><b id="parentAttendance">0</b><span>अटेंडेंस</span></div>
+   <div class="stat"><b id="parentGames">0</b><span>गेम मिशन</span></div>
   </div>
-  <div class="divider"></div>
+  <div class="rule"></div>
   <h3>रविवार की रिपोर्ट समीक्षा</h3>
-  <div id="parentReviewStatus"></div>
-  <p class="muted">डेमो PIN वास्तविक अभिभावक सत्यापन नहीं है। असली उपयोग के लिए अभिभावक का सुरक्षित अकाउंट जरूरी होगा।</p>
-  <label>अभिभावक PIN (डेमो)</label>
-  <input id="parentPin" type="password" maxlength="6" placeholder="PIN दर्ज करें">
-  <button class="btn full" onclick="verifyParent()">रिपोर्ट देखी ✓</button>
+  <div id="parentReviewStatus" class="notice"></div>
+  <label>अभिभावक PIN (स्थानीय डेमो)</label>
+  <input id="parentPin" type="password" maxlength="6" placeholder="PIN डालें">
+  <button class="btn full" onclick="verifyParent()">रिपोर्ट देखी और समीक्षा दर्ज करें</button>
   <div id="reviewHistory"></div>
+  <p class="muted">यह PIN वास्तविक अभिभावक की पहचान सत्यापित नहीं करता। वास्तविक उपयोग में अभिभावक का अलग सुरक्षित लॉगिन होगा।</p>
  </div>
 </section>
 
-<!-- TEACHER -->
 <section class="page" id="teacher">
- <div class="section-head"><h2>👨‍🏫 टीचर कॉर्नर</h2></div>
+ <div class="head"><h2>👩‍🏫 टीचर कॉर्नर</h2></div>
  <div class="card">
-  <h3>घोषणा बनाएँ (डेमो)</h3>
-  <label>शीर्षक</label>
-  <input id="noticeTitle" placeholder="घोषणा का शीर्षक">
+  <h3>क्लास घोषणा (डेमो)</h3>
+  <label>घोषणा का शीर्षक</label>
+  <input id="noticeTitle" placeholder="जैसे: कल की क्लास">
   <label>विवरण</label>
   <textarea id="noticeText" placeholder="घोषणा का विवरण"></textarea>
   <button class="btn full" onclick="saveNotice()">घोषणा सेव करें</button>
-  <div class="divider"></div>
+  <div class="rule"></div>
   <div id="noticeList"></div>
-  <p class="muted">यह अभी स्थानीय डेमो है, वास्तविक शिक्षक लॉगिन नहीं।</p>
+  <p class="muted">यह स्थानीय डेमो है, शिक्षक का वास्तविक लॉगिन या सार्वजनिक पोर्टल नहीं।</p>
  </div>
 </section>
 
-<!-- ACCOUNT -->
 <section class="page" id="account">
- <div class="section-head"><h2>👤 मेरा अकाउंट</h2></div>
+ <div class="head"><h2>👤 मेरा अकाउंट</h2></div>
  <div class="card">
-  <h3>ज्ञानधारा सदस्यता</h3>
-  <div id="subscriptionDetails"></div>
-  <div class="divider"></div>
-  <div class="feature blue">
-   <h3>मासिक प्लान</h3>
-   <div style="font-size:25px;font-weight:900">30 दिन</div>
-   <p>खरीद की तारीख से 30 दिन।</p>
+  <h3>विद्यार्थी की जानकारी</h3>
+  <label>विद्यार्थी का नाम</label>
+  <input id="studentName" maxlength="40" placeholder="अपना नाम लिखें">
+  <label>कक्षा</label>
+  <select id="profileClass">
+   <option>कक्षा 1</option><option>कक्षा 2</option><option>कक्षा 3</option><option>कक्षा 4</option><option>कक्षा 5</option><option>कक्षा 6</option><option>कक्षा 7</option><option>कक्षा 8</option><option>कक्षा 9</option><option>कक्षा 10</option><option>कक्षा 11</option><option>कक्षा 12</option>
+  </select>
+  <button class="btn full" onclick="saveProfile()">नाम और कक्षा सेव करें</button>
+  <div class="rule"></div>
+  <h3>सदस्यता</h3>
+  <div id="subscriptionDetails" class="notice"></div>
+  <div class="grid" style="margin-top:10px">
+   <div class="feature fblue"><b>मासिक प्लान</b><small>खरीद से 30 दिन</small></div>
+   <div class="feature fpurple"><b>सालाना प्लान</b><small>खरीद से 365 दिन</small></div>
   </div>
-  <div class="feature purple" style="margin-top:10px">
-   <h3>सालाना प्लान</h3>
-   <div style="font-size:25px;font-weight:900">365 दिन</div>
-   <p>खरीद की तारीख से 365 दिन।</p>
-  </div>
-  <div class="notice" style="margin-top:12px">
-   भुगतान अभी उपलब्ध नहीं है। वास्तविक सदस्यता से पहले अभिभावक की सहमति और सुरक्षित भुगतान व्यवस्था जरूरी है।
-  </div>
-  <button class="btn full" onclick="choosePlan('month')">मासिक प्लान चुनें (डेमो)</button>
-  <button class="btn light full" onclick="choosePlan('year')">सालाना प्लान चुनें (डेमो)</button>
- </div>
- <div class="card">
-  <h3>मेरे डेटा</h3>
-  <p class="muted">यह डेमो डेटा इसी ब्राउज़र में सेव होता है। इसे दूसरे मोबाइल पर नहीं देखा जा सकता।</p>
-  <button class="btn light full" onclick="exportData()">मेरा रिकॉर्ड डाउनलोड करें</button>
+  <p class="muted">यह केवल ट्रायल और प्लान का डेमो है। कोई भुगतान नहीं लिया जाता। असली भुगतान के लिए अभिभावक की सहमति और सुरक्षित भुगतान व्यवस्था चाहिए।</p>
+  <button class="btn light full" onclick="choosePlan()">प्लान की जानकारी</button>
+  <div class="rule"></div>
+  <h3>मेरा डेटा</h3>
+  <p class="muted">रिकॉर्ड फिलहाल इसी ब्राउज़र में सेव होता है, दूसरे डिवाइस पर अपने-आप नहीं दिखता।</p>
+  <button class="btn light full" onclick="exportData()">रिकॉर्ड डाउनलोड करें</button>
  </div>
 </section>
 
 </main>
 
-<nav class="bottom-nav">
- <button class="nav-item active" data-page="home"><span>🏠</span>होम</button>
- <button class="nav-item" data-page="study"><span>📚</span>पढ़ाई</button>
- <button class="nav-item" data-page="game"><span>🎮</span>गेम</button>
- <button class="nav-item" data-page="attendance"><span>📅</span>हाजिरी</button>
- <button class="nav-item" data-page="parent"><span>👨‍👩‍👧</span>पेरेंट्स</button>
+<nav class="bottom">
+ <button class="nav active" data-page="home"><span>🏠</span>होम</button>
+ <button class="nav" data-page="study"><span>📚</span>पढ़ाई</button>
+ <button class="nav" data-page="game"><span>🎮</span>गेम</button>
+ <button class="nav" data-page="attendance"><span>📅</span>अटेंडेंस</button>
+ <button class="nav" data-page="parent"><span>👨‍👩‍👧</span>पेरेंट्स</button>
 </nav>
 
-<footer>ज्ञानधारा • हर घर तक ज्ञान की धारा</footer>
+<footer>📘 ज्ञानधारा · हर घर तक ज्ञान की धारा</footer>
 
 <script>
 const $=id=>document.getElementById(id);
+const KEY="gyaandhara_complete_v3";
 
-function today(){
- const d=new Date();
- return d.getFullYear()+"-"+
- String(d.getMonth()+1).padStart(2,"0")+"-"+
- String(d.getDate()).padStart(2,"0");
+function indiaNow(){
+ const parts=new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Kolkata",
+  year:"numeric",month:"2-digit",day:"2-digit",
+  hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+ }).formatToParts(new Date());
+
+ const o={};
+ parts.forEach(p=>o[p.type]=p.value);
+
+ return {
+  date:o.year+"-"+o.month+"-"+o.day,
+  hour:Number(o.hour),
+  minute:Number(o.minute),
+  day:new Date().toLocaleString("en-US",{
+   timeZone:"Asia/Kolkata",weekday:"long"
+  })
+ };
 }
-function read(key,def){
- try{return JSON.parse(localStorage.getItem(key))??def}
- catch(e){return def}
+
+function readState(){
+ try{return JSON.parse(localStorage.getItem(KEY))||{}}
+ catch(e){return {}}
 }
-function write(key,val){
- localStorage.setItem(key,JSON.stringify(val));
-}
-let state=read("gyaandhara_app_v2",{
- classes:[],attendance:[],scores:[],
- games:0,gamesDoneToday:null,
- trialStart:Date.now(),plan:null,
- planStart:null,reviews:[],notices:[]
-});
+
+let state=Object.assign({
+ name:"",
+ profileClass:"कक्षा 6",
+ classes:[],
+ attendance:[],
+ scores:[],
+ games:0,
+ reviews:[],
+ notices:[],
+ trialStart:Date.now()
+},readState());
+
 function save(){
- write("gyaandhara_app_v2",state);
+ localStorage.setItem(KEY,JSON.stringify(state));
  refresh();
 }
-function escapeText(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
+
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll(".nav-item").forEach(b=>
-  b.classList.toggle("active",b.dataset.page===id)
- );
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+
+ document.querySelectorAll(".nav").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===id);
+ });
+
  if(id==="quiz")startQuiz();
  if(id==="game")drawGame();
+
  refresh();
- window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".nav-item").forEach(b=>{
+
+document.querySelectorAll(".nav").forEach(b=>{
  b.addEventListener("click",()=>showPage(b.dataset.page));
 });
 
-/* CHAPTERS
-   ये केवल नमूना अध्याय नाम हैं।
-   आधिकारिक बोर्ड-सिलेबस की पुष्टि के बिना इन्हें
-   आधिकारिक पाठ्यक्रम न माना जाए।
-*/
-const chapters={
+function saveProfile(){
+ const name=$("studentName").value.trim();
+
+ if(!name){
+  alert("विद्यार्थी का नाम लिखें।");
+  return;
+ }
+
+ state.name=name;
+ state.profileClass=$("profileClass").value;
+ save();
+ alert("नाम सेव हो गया।");
+}
+
+function updateGreeting(){
+ const n=state.name||"विद्यार्थी";
+ $("greetingTitle").textContent="नमस्ते, "+n+"! 👋";
+ $("greetingSub").textContent="आज आप क्या नया सीखना चाहेंगे?";
+}
+
+const chapterCatalog={
  "विज्ञान":["भोजन के घटक","पौधों को जानिए","रेशों से वस्त्र तक"],
  "गणित":["संख्याएँ","पूर्ण संख्याएँ","ज्यामितीय आकृतियाँ"],
  "इतिहास":["इतिहास की जानकारी","प्राचीन सभ्यताएँ"],
@@ -480,347 +385,452 @@ const chapters={
  "हिंदी":["भाषा और व्याकरण"],
  "अंग्रेजी":["Basic Grammar"]
 };
+
 function loadChapters(){
- const arr=chapters[$("subject").value]||[];
- $("chapter").innerHTML=arr.map(x=>
-  `<option>${escapeText(x)}</option>`
- ).join("");
+ const arr=chapterCatalog[$("subject").value]||[];
+ $("chapter").innerHTML=arr.map(x=>`<option>${safe(x)}</option>`).join("");
  showChapter();
 }
-function showChapter(){
- const chapter=$("chapter").value;
- $("chapterContent").innerHTML=
- `<b>${escapeText(chapter||"अध्याय चुनें")}</b>
- <p>इस अध्याय की सत्यापित पाठ्य सामग्री अभी उपलब्ध नहीं है। आधिकारिक किताब और बोर्ड के पाठ्यक्रम से सामग्री जोड़ने के बाद ही इसे पढ़ाया जाएगा।</p>`;
+
+function selectionKey(){
+ return [
+  $("board").value,
+  $("className").value,
+  $("subject").value,
+  $("chapter").value
+ ].join("|");
 }
-$("subject").addEventListener("change",loadChapters);
+
+function showChapter(){
+ const c=$("chapter").value;
+
+ $("chapterContent").innerHTML=
+  "<b>"+safe(c||"अध्याय चुनें")+"</b><p>यह अध्याय नाम केवल शुरुआती डेमो सूची है। चुने हुए बोर्ड और कक्षा की आधिकारिक किताब से सत्यापित पाठ अभी नहीं जोड़ा गया है। सही पाठ्य सामग्री आने तक इसे आधिकारिक क्लास न मानें।</p>";
+
+ $("lessonArea").innerHTML="";
+}
+
+["subject","board","className"].forEach(id=>{
+ $(id).addEventListener("change",()=>{
+  if(id==="subject")loadChapters();
+  else showChapter();
+ });
+});
+
 $("chapter").addEventListener("change",showChapter);
 loadChapters();
 
-/* CLASS COMPLETION
-   अभी यह स्थानीय डेमो रिकॉर्ड है।
-   वास्तविक क्लास पूरी होने की पुष्टि बाद में जोड़ी जाएगी।
-*/
-function completeClass(){
- const chapter=$("chapter").value;
- if(!chapter){
-  alert("पहले अध्याय चुनें।");return;
+let lessonStarted=false;
+
+function startLesson(){
+ if(!$("chapter").value){
+  alert("पहले अध्याय चुनें।");
+  return;
  }
- const key=[
-  $("board").value,$("className").value,
-  $("subject").value,chapter
- ].join("|");
- state.classes.push({
-  date:today(),key,time:new Date().toISOString()
- });
- save();
- alert("डेमो में क्लास दर्ज हो गई। वास्तविक पाठ पूरा करने की जाँच अभी जुड़ी नहीं है।");
+
+ lessonStarted=true;
+
+ $("lessonArea").innerHTML=
+  "<div class='notice' style='margin-top:12px'><b>क्लास शुरू हुई।</b><p>यह अभी पाठ्य सामग्री का डेमो है। आधिकारिक पाठ जोड़े जाने के बाद ही वास्तविक क्लास की पढ़ाई और पूरा होने की जाँच होगी।</p><label><input type='checkbox' id='lessonRead' style='width:auto'> मैंने उपलब्ध डेमो पाठ पढ़ लिया है।</label><button class='btn green full' onclick='finishLesson()'>डेमो क्लास पूरी करें</button></div>";
 }
 
-/* CHAPTER-ONLY QUIZ
-   अभी प्रश्न बैंक में केवल नमूना अध्याय है।
-   अन्य अध्यायों के लिए प्रश्न नहीं गढ़े जाते।
-*/
+function finishLesson(){
+ if(!lessonStarted||!$("lessonRead")?.checked){
+  alert("क्लास पूरी करने से पहले पाठ पढ़ने की पुष्टि करें।");
+  return;
+ }
+
+ state.classes.push({
+  date:indiaNow().date,
+  key:selectionKey(),
+  time:new Date().toISOString(),
+  demo:true
+ });
+
+ lessonStarted=false;
+ save();
+
+ $("lessonArea").innerHTML=
+  "<div class='feedback good'>डेमो क्लास रिकॉर्ड हो गई।</div>";
+}
+
 const questionBank={
- "भोजन के घटक":[
-  {q:"भोजन में ऊर्जा देने वाला प्रमुख पोषक तत्व कौन-सा है?",
+ "CBSE|कक्षा 6|विज्ञान|भोजन के घटक":[
+  {
+   q:"भोजन में ऊर्जा देने वाला प्रमुख पोषक तत्व कौन-सा है?",
    a:["कार्बोहाइड्रेट","विटामिन","पानी","खनिज"],
-   correct:0,why:"कार्बोहाइड्रेट शरीर को ऊर्जा देते हैं।"},
-  {q:"शरीर की वृद्धि और मरम्मत में कौन मदद करता है?",
+   correct:0,
+   why:"कार्बोहाइड्रेट शरीर को ऊर्जा देते हैं।"
+  },
+  {
+   q:"शरीर की वृद्धि और मरम्मत में कौन मदद करता है?",
    a:["प्रोटीन","पानी","नमक","रेशा"],
-   correct:0,why:"प्रोटीन वृद्धि और ऊतकों की मरम्मत में मदद करता है।"},
-  {q:"विटामिन और खनिज किसमें मदद करते हैं?",
-   a:["शरीर को स्वस्थ रखने में","केवल आवाज में",
-      "केवल लंबाई मापने में","कपड़े बनाने में"],
-   correct:0,why:"विटामिन और खनिज शरीर के सही कामकाज में मदद करते हैं।"},
-  {q:"संतुलित आहार का अर्थ क्या है?",
-   a:["सभी जरूरी पोषक तत्व उचित मात्रा में",
-      "केवल मिठाई","केवल पानी","केवल चावल"],
-   correct:0,why:"संतुलित आहार में जरूरी पोषक तत्व उचित मात्रा में होते हैं।"},
-  {q:"भोजन में रेशे का एक काम क्या है?",
-   a:["पाचन में मदद","हड्डी का रंग बदलना",
-      "सुनने में मदद","आँखों का रंग बदलना"],
-   correct:0,why:"आहार रेशा पाचन को सुचारु रखने में मदद करता है।"}
+   correct:0,
+   why:"प्रोटीन शरीर की वृद्धि और ऊतकों की मरम्मत में मदद करता है।"
+  },
+  {
+   q:"संतुलित आहार का अर्थ क्या है?",
+   a:["सभी जरूरी पोषक तत्व उचित मात्रा में","केवल मिठाई","केवल पानी","केवल चावल"],
+   correct:0,
+   why:"संतुलित आहार में जरूरी पोषक तत्व उचित मात्रा में होते हैं।"
+  }
  ]
 };
-let quizList=[],qIndex=0,quizScore=0,answered=false,quizSaved=false;
+
+let quizList=[],qi=0,score=0,chosen=null,answered=false;
+
 function startQuiz(){
- const chapter=$("chapter").value;
- $("quizInfo").textContent=
- "अध्याय: "+chapter+" | विषय: "+$("subject").value;
- quizList=questionBank[chapter]||[];
- qIndex=0;quizScore=0;answered=false;quizSaved=false;
+ const k=selectionKey();
+
+ quizList=questionBank[k]||[];
+ qi=0;
+ score=0;
+ chosen=null;
+ answered=false;
+
+ $("quizInfo").textContent="चयन: "+k.replaceAll("|"," · ");
+
  if(!quizList.length){
   $("quizArea").innerHTML=
-   "<div class='empty'>इस अध्याय का सत्यापित प्रश्न बैंक अभी उपलब्ध नहीं है। प्रश्न जोड़े जाने तक क्विज उपलब्ध नहीं होगा।</div>";
+   "<div class='notice'>इस बोर्ड, कक्षा, विषय और अध्याय का सत्यापित प्रश्न बैंक अभी उपलब्ध नहीं है। गलत या दूसरे अध्याय के प्रश्न नहीं दिखाए जाएँगे।</div>";
   return;
  }
+
  renderQuestion();
 }
+
 function renderQuestion(){
- if(qIndex>=quizList.length){
-  if(!quizSaved){
-   state.scores.push({
-    date:today(),score:quizScore,total:quizList.length
-   });
-   quizSaved=true;save();
-  }
+ if(qi>=quizList.length){
+  state.scores.push({
+   date:indiaNow().date,
+   score,
+   total:quizList.length,
+   key:selectionKey()
+  });
+
+  save();
+
   $("quizArea").innerHTML=
-   `<h3>क्विज पूरा हुआ! 🎉</h3>
-    <div style="font-size:35px;color:#526df5;font-weight:900">
-    ${quizScore}/${quizList.length}</div>
-    <p>आपका डेमो परिणाम सेव हुआ।</p>
-    <button class="btn full" onclick="startQuiz()">फिर से प्रयास करें</button>`;
+   "<h3>क्विज पूरा हुआ! 🎉</h3><div style='font-size:32px;color:var(--blue);font-weight:900'>"+score+"/"+quizList.length+"</div><button class='btn full' onclick='startQuiz()'>फिर से प्रयास करें</button>";
+
   return;
  }
- const q=quizList[qIndex];
+
+ const q=quizList[qi];
+ chosen=null;
  answered=false;
+
  $("quizArea").innerHTML=
-  `<p><b>प्रश्न ${qIndex+1} / ${quizList.length}</b></p>
-   <h3>${escapeText(q.q)}</h3>
-   <div id="options"></div>
-   <div id="answerFeedback"></div>
-   <button id="submitAnswer" class="btn full" disabled onclick="checkAnswer()">उत्तर जाँचें</button>
-   <button id="nextQuestion" class="btn light full" style="display:none" onclick="nextQuestion()">अगला प्रश्न →</button>`;
+  "<p><b>प्रश्न "+(qi+1)+" / "+quizList.length+"</b></p><h3>"+safe(q.q)+"</h3><div id='quizOptions'></div><div id='quizFeedback'></div><button class='btn full' id='checkBtn' disabled onclick='checkAnswer()'>उत्तर जाँचें</button><button class='btn light full' id='nextBtn' style='display:none' onclick='nextQuestion()'>अगला प्रश्न →</button>";
+
  q.a.forEach((a,i)=>{
   const b=document.createElement("button");
-  b.className="quiz-option";
+  b.className="option";
   b.textContent=a;
+
   b.onclick=()=>{
    if(answered)return;
-   document.querySelectorAll(".quiz-option").forEach(x=>x.classList.remove("selected"));
+
+   chosen=i;
+
+   document.querySelectorAll(".option").forEach(x=>{
+    x.classList.remove("selected");
+   });
+
    b.classList.add("selected");
-   $("submitAnswer").disabled=false;
-   $("submitAnswer").dataset.choice=i;
+   $("checkBtn").disabled=false;
   };
-  $("options").appendChild(b);
+
+  $("quizOptions").appendChild(b);
  });
 }
-function checkAnswer(){
- if(answered)return;
- answered=true;
- const q=quizList[qIndex];
- const choice=Number($("submitAnswer").dataset.choice);
- const opts=document.querySelectorAll(".quiz-option");
- opts[q.correct].classList.add("correct");
- if(choice===q.correct){
-  quizScore++;
-  $("answerFeedback").innerHTML=
-   `<div class="feedback good">✓ बिल्कुल सही! ${escapeText(q.why)}</div>`;
- }else{
-  opts[choice].classList.add("wrong");
-  $("answerFeedback").innerHTML=
-   `<div class="feedback bad">✗ सही उत्तर: ${escapeText(q.a[q.correct])}। ${escapeText(q.why)}</div>`;
- }
- $("submitAnswer").style.display="none";
- $("nextQuestion").style.display="block";
-}
-function nextQuestion(){qIndex++;renderQuestion();}
 
-/* GAME DEMO */
+function checkAnswer(){
+ if(answered||chosen===null)return;
+
+ answered=true;
+
+ const q=quizList[qi];
+ const opts=document.querySelectorAll(".option");
+
+ opts[q.correct].classList.add("correct");
+
+ if(chosen===q.correct){
+  score++;
+
+  $("quizFeedback").innerHTML=
+   "<div class='feedback good'>✓ बिल्कुल सही! "+safe(q.why)+"</div>";
+ }else{
+  opts[chosen].classList.add("wrong");
+
+  $("quizFeedback").innerHTML=
+   "<div class='feedback bad'>✗ सही उत्तर: "+safe(q.a[q.correct])+"। "+safe(q.why)+"</div>";
+ }
+
+ $("checkBtn").style.display="none";
+ $("nextBtn").style.display="block";
+}
+
+function nextQuestion(){
+ qi++;
+ renderQuestion();
+}
+
 let player={x:0,y:0};
 let stars=[{x:2,y:0},{x:4,y:2},{x:1,y:3}];
 let collected=[];
+
 function drawGame(){
- const grid=$("gameGrid");
- grid.innerHTML="";
+ $("gameGrid").innerHTML="";
+
  for(let y=0;y<4;y++){
   for(let x=0;x<5;x++){
-   const cell=document.createElement("div");
-   cell.className="cell";
-   const star=stars.find(s=>s.x===x&&s.y===y&&
-    !collected.includes(s.x+","+s.y));
+   const d=document.createElement("div");
+   d.className="cell";
+
+   const star=stars.some(s=>
+    s.x===x&&s.y===y&&!collected.includes(x+","+y)
+   );
+
    if(player.x===x&&player.y===y){
-    cell.textContent="🧑‍🚀";cell.classList.add("player");
-   }else if(star)cell.textContent="⭐";
-   else if(x===4&&y===3)cell.textContent="🏁";
-   else cell.textContent="🌱";
-   grid.appendChild(cell);
+    d.textContent="🧑‍🚀";
+    d.classList.add("player");
+   }else if(star){
+    d.textContent="⭐";
+   }else if(x===4&&y===3){
+    d.textContent="🏁";
+   }else{
+    d.textContent="🌱";
+   }
+
+   $("gameGrid").appendChild(d);
   }
  }
- $("gameMessage").textContent=
- "सितारे: "+collected.length+"/3";
- if(collected.length===3)
-  $("gameMessage").textContent="शानदार! मिशन पूरा हुआ! 🌟";
+
+ $("gameMessage").textContent="सितारे: "+collected.length+"/3";
+
+ if(collected.length===3){
+  $("gameMessage").textContent="मिशन पूरा! शानदार प्रयास 🌟";
+ }
 }
+
 function movePlayer(dx,dy){
  if(collected.length===3)return;
+
  player.x=Math.max(0,Math.min(4,player.x+dx));
  player.y=Math.max(0,Math.min(3,player.y+dy));
- const found=stars.find(s=>s.x===player.x&&s.y===player.y);
- if(found){
-  const key=found.x+","+found.y;
-  if(!collected.includes(key))collected.push(key);
+
+ const k=player.x+","+player.y;
+
+ if(stars.some(s=>s.x===player.x&&s.y===player.y)&&!collected.includes(k)){
+  collected.push(k);
  }
- if(collected.length===3&&state.gamesDoneToday!==today()){
-  state.games++;state.gamesDoneToday=today();save();
+
+ if(collected.length===3){
+  state.games++;
+  save();
  }
+
  drawGame();
 }
+
 function resetGame(){
- player={x:0,y:0};collected=[];drawGame();
+ player={x:0,y:0};
+ collected=[];
+ drawGame();
 }
+
 document.addEventListener("keydown",e=>{
  if(!$("game").classList.contains("active"))return;
- const map={
-  ArrowUp:[0,-1],ArrowDown:[0,1],
-  ArrowLeft:[-1,0],ArrowRight:[1,0]
+
+ const m={
+  ArrowUp:[0,-1],
+  ArrowDown:[0,1],
+  ArrowLeft:[-1,0],
+  ArrowRight:[1,0]
  };
- if(map[e.key]){
-  e.preventDefault();movePlayer(...map[e.key]);
+
+ if(m[e.key]){
+  e.preventDefault();
+  movePlayer(...m[e.key]);
  }
 });
 
-/* ATTENDANCE
-   Device local time is used only for this prototype.
-   Production version must use server-verified Asia/Kolkata time.
-*/
+function attendanceOpen(){
+ const n=indiaNow();
+ return n.hour>=4;
+}
+
 function markAttendance(){
- const d=new Date();
- const hour=d.getHours();
- const date=today();
- if(hour<4){
+ const n=indiaNow();
+
+ if(!attendanceOpen()){
   alert("अटेंडेंस सुबह 4:00 बजे खुलेगी।");
   return;
  }
- if(state.attendance.includes(date)){
-  alert("आज की अटेंडेंस पहले ही दर्ज हो चुकी है।");
+
+ if(state.attendance.includes(n.date)){
+  alert("आज की अटेंडेंस पहले ही लग चुकी है।");
   return;
  }
- state.attendance.push(date);
+
+ state.attendance.push(n.date);
  save();
  alert("आज की डेमो अटेंडेंस दर्ज हो गई।");
 }
-function attendanceWindowOpen(){
- return new Date().getHours()>=4;
-}
 
-/* PARENT REVIEW */
 function verifyParent(){
- if(new Date().getDay()!==0){
-  alert("रिपोर्ट समीक्षा रविवार को उपलब्ध होगी।");
+ const n=indiaNow();
+
+ if(n.day!=="Sunday"){
+  alert("रिपोर्ट की समीक्षा रविवार को की जा सकती है।");
   return;
  }
+
  if(!$("parentPin").value.trim()){
-  alert("अभिभावक PIN दर्ज करें।");return;
+  alert("अभिभावक PIN डालें।");
+  return;
  }
- if(state.reviews.includes(today())){
-  alert("आज की समीक्षा पहले दर्ज हो चुकी है।");return;
+
+ if(state.reviews.includes(n.date)){
+  alert("आज की समीक्षा पहले दर्ज है।");
+  return;
  }
- state.reviews.push(today());
+
+ state.reviews.push(n.date);
  save();
- alert("डेमो समीक्षा दर्ज हुई। यह वास्तविक अभिभावक सत्यापन नहीं है।");
+
+ alert("डेमो समीक्षा दर्ज हुई। यह असली अभिभावक पहचान सत्यापन नहीं है।");
 }
 
-/* TEACHER DEMO */
 function saveNotice(){
  const title=$("noticeTitle").value.trim();
  const body=$("noticeText").value.trim();
+
  if(!title||!body){
-  alert("दोनों जगह जानकारी भरें।");return;
+  alert("शीर्षक और विवरण दोनों भरें।");
+  return;
  }
- state.notices.push({title,body,date:today()});
+
+ state.notices.push({
+  title,
+  body,
+  date:indiaNow().date
+ });
+
  $("noticeTitle").value="";
  $("noticeText").value="";
+
  save();
  alert("डेमो घोषणा सेव हुई।");
 }
 
-/* SUBSCRIPTION DEMO */
-function showSubscription(){
- const now=Date.now();
- if(!state.trialStart){
-  state.trialStart=now;write("gyaandhara_app_v2",state);
+function askAI(){
+ const q=$("aiQuestion").value.trim();
+
+ if(!q){
+  alert("पहले सवाल लिखें।");
+  return;
  }
- let message="";
- if(state.plan&&state.planStart){
-  const days=state.plan==="year"?365:30;
-  const end=state.planStart+days*86400000;
-  message=now<end?
-   "डेमो प्लान सक्रिय है। बाकी दिन: "+Math.ceil((end-now)/86400000):
-   "डेमो सदस्यता समाप्त हो गई है।";
- }else{
-  const end=state.trialStart+2*86400000;
-  message=now<end?
-   "फ्री ट्रायल डेमो सक्रिय है। बाकी घंटे: "+Math.ceil((end-now)/3600000):
-   "डेमो फ्री ट्रायल समाप्त हो गया है।";
- }
- $("subscriptionDetails").textContent=message;
-}
-function choosePlan(type){
- alert("यह केवल डेमो है। कोई भुगतान नहीं लिया गया।");
+
+ $("aiReply").textContent=
+  "आपका सवाल अभी भेजा नहीं गया है। ज्ञानधारा का वास्तविक AI शिक्षक सुरक्षित सर्वर कनेक्शन जुड़ने के बाद ही जवाब देगा।";
 }
 
-/* EXPORT */
+function choosePlan(){
+ alert("मासिक और सालाना प्लान की भुगतान सुविधा अभी नहीं जोड़ी गई है। कोई भुगतान नहीं लिया जाएगा।");
+}
+
 function exportData(){
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ const blob=new Blob(
+  [JSON.stringify(state,null,2)],
+  {type:"application/json"}
+ );
+
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="gyaandhara-demo-record.json";
- a.click();URL.revokeObjectURL(url);
+
+ a.href=url;
+ a.download="gyaandhara-record.json";
+ a.click();
+
+ URL.revokeObjectURL(url);
 }
 
-/* REFRESH DASHBOARD */
 function refresh(){
- const date=today();
- const todayClasses=state.classes.filter(x=>x.date===date).length;
- const attended=state.attendance.includes(date);
- $("headerClasses").textContent=state.classes.length;
- $("headerAttendance").textContent=state.attendance.length;
- $("headerScore").textContent=
-  state.scores.reduce((n,x)=>n+x.score,0);
+ const n=indiaNow();
+ const done=state.classes.some(c=>c.date===n.date);
+ const att=state.attendance.includes(n.date);
 
- $("homeProgress").textContent=
-  todayClasses>0?"आज "+todayClasses+" क्लास दर्ज हुई।":"आज की क्लास बाकी है।";
- $("dailyProgress").style.width=todayClasses>0?"100%":"0%";
- $("dailyMessage").textContent=
-  todayClasses>0?"आज का न्यूनतम क्लास लक्ष्य दर्ज हुआ।":
-  "कम-से-कम एक क्लास पूरी करें।";
+ updateGreeting();
+
+ $("todayDate").textContent=n.date;
+ $("todayClassLabel").textContent=done?"पूरी ✓":"बाकी";
+ $("todayAttendanceLabel").textContent=att?"हो गई ✓":"बाकी";
+ $("dailyBar").style.width=done?"100%":"0%";
+
+ $("dailyText").textContent=done
+  ?"आज कम-से-कम एक क्लास रिकॉर्ड हुई।"
+  :"आज कम-से-कम एक पूरी क्लास करें।";
 
  $("attendanceInfo").innerHTML=
-  `<b>आज:</b> ${attended?"अटेंडेंस दर्ज है ✓":"अटेंडेंस बाकी है"}<br>
-   <b>समय:</b> सुबह 4:00 बजे से रात 12:00 बजे तक<br>
-   <b>वर्तमान स्थिति:</b> ${attendanceWindowOpen()?"अटेंडेंस उपलब्ध":"सुबह 4 बजे खुलेगी"}`;
- $("attendanceButton").disabled=attended||!attendanceWindowOpen();
- $("attendanceButton").textContent=
-  attended?"आज की अटेंडेंस दर्ज है": "आज की अटेंडेंस लगाएँ";
+  "<b>आज की स्थिति:</b> "+
+  (att?"अटेंडेंस दर्ज है ✓":"अटेंडेंस बाकी है")+
+  "<br><b>समय:</b> सुबह 4:00 बजे से रात 12:00 बजे तक"+
+  "<br><b>अभी:</b> "+
+  (attendanceOpen()?"अटेंडेंस खुली है":"अटेंडेंस बंद है; सुबह 4 बजे खुलेगी");
 
- $("attendanceHistory").innerHTML=state.attendance.length?
-  [...state.attendance].reverse().map(d=>
-   `<div class="divider">${escapeText(d)} ✓</div>`).join(""):
-  "<div class='empty'>अभी कोई अटेंडेंस रिकॉर्ड नहीं है।</div>";
+ $("attendanceButton").disabled=att||!attendanceOpen();
 
- $("classHistory").innerHTML=state.classes.length?
-  [...state.classes].reverse().slice(0,15).map(x=>
-   `<div class="divider"><b>${escapeText(x.key)}</b><p class="muted">${escapeText(x.date)}</p></div>`).join(""):
-  "<div class='empty'>अभी कोई क्लास रिकॉर्ड नहीं है।</div>";
+ $("attendanceButton").textContent=att
+  ?"आज की अटेंडेंस दर्ज है"
+  :"आज की अटेंडेंस लगाएँ";
+
+ $("attendanceHistory").innerHTML=state.attendance.length
+  ?[...state.attendance].reverse().map(d=>
+    "<div class='item'>"+safe(d)+" ✓</div>"
+   ).join("")
+  :"<p class='muted'>अभी रिकॉर्ड नहीं है।</p>";
+
+ $("classHistory").innerHTML=state.classes.length
+  ?[...state.classes].reverse().slice(0,20).map(c=>
+    "<div class='item'><b>"+safe(c.key)+"</b><br><span class='muted'>"+safe(c.date)+" · डेमो रिकॉर्ड</span></div>"
+   ).join("")
+  :"<p class='muted'>अभी कोई क्लास रिकॉर्ड नहीं है।</p>";
 
  $("parentClasses").textContent=state.classes.length;
  $("parentAttendance").textContent=state.attendance.length;
- $("parentScore").textContent=
-  state.scores.reduce((n,x)=>n+x.score,0);
+ $("parentScore").textContent=state.scores.reduce((a,b)=>a+b.score,0);
  $("parentGames").textContent=state.games;
 
  $("parentReviewStatus").textContent=
-  state.reviews.includes(date)?
-  "आज की डेमो रिपोर्ट समीक्षा दर्ज है।":
-  "आज की रिपोर्ट समीक्षा दर्ज नहीं है।";
+  state.reviews.includes(n.date)
+  ?"आज की समीक्षा दर्ज है।"
+  :"रविवार को रिपोर्ट देखकर समीक्षा दर्ज करें।";
 
- $("reviewHistory").innerHTML=state.reviews.length?
-  "<p class='muted'>समीक्षा रिकॉर्ड: "+state.reviews.length+"</p>":
-  "";
+ $("reviewHistory").innerHTML=state.reviews.length
+  ?"<p class='muted'>समीक्षा रिकॉर्ड: "+state.reviews.length+"</p>"
+  :"";
 
- $("noticeList").innerHTML=state.notices.length?
-  state.notices.map(n=>
-   `<div class="card"><b>${escapeText(n.title)}</b>
-   <p>${escapeText(n.body)}</p>
-   <small class="muted">${escapeText(n.date||"")}</small></div>`
-  ).join(""):
-  "<div class='empty'>अभी कोई घोषणा नहीं है।</div>";
+ $("noticeList").innerHTML=state.notices.length
+  ?state.notices.map(x=>
+    "<div class='item'><b>"+safe(x.title)+"</b><br>"+
+    safe(x.body)+"<br><small class='muted'>"+
+    safe(x.date)+"</small></div>"
+   ).join("")
+  :"<p class='muted'>अभी कोई घोषणा नहीं है।</p>";
 
- showSubscription();
+ $("studentName").value=state.name||"";
+ $("profileClass").value=state.profileClass||"कक्षा 6";
+
+ const trialEnd=(state.trialStart||Date.now())+2*86400000;
+
+ $("subscriptionDetails").textContent=
+  Date.now()<trialEnd
+  ?"डेमो फ्री ट्रायल: लगभग "+Math.ceil((trialEnd-Date.now())/3600000)+" घंटे बाकी। यह भुगतान या सर्वर-आधारित सदस्यता नहीं है।"
+  :"डेमो ट्रायल अवधि समाप्त। वास्तविक सदस्यता प्रणाली अभी नहीं जोड़ी गई है।";
 }
-$("todayDate").textContent=today();
+
 refresh();
 drawGame();
 </script>
