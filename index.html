@@ -6,133 +6,777 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123b70">
 <title>ज्ञानधारा | हर घर तक ज्ञान की धारा</title>
+
 <style>
+:root{
+--blue:#123b70;
+--blue2:#1d4e89;
+--bg:#f3f6fc;
+--ink:#172b4d;
+--muted:#6d7b91;
+--white:#fff;
+--line:#e3e9f2;
+--gold:#f3b64b;
+--green:#23845b
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
-header{background:#123b70;color:white;padding:20px;border-radius:0 0 24px 24px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:52px;height:52px;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:white;font-size:27px}
-.brand h1{margin:0;font-size:25px}
-.brand p{margin:4px 0;font-size:12px}
-.welcome{padding:22px 18px}
-.welcome h2{font-size:23px}
-.welcome p{color:#65748b;line-height:1.7}
-.hero{margin:0 16px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#e2efff,#fff3df)}
-.hero h2{color:#123b70}
-.hero p{line-height:1.7;color:#45556d}
-.section{padding:20px 16px 5px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:white;border-radius:16px;padding:16px 12px;box-shadow:0 3px 12px #152d5010}
-.tile .emoji{font-size:27px}
-.tile h3{font-size:16px}
-.tile p{font-size:12px;color:#738096;line-height:1.5}
-.board{margin:18px 16px;background:white;padding:18px;border-radius:16px}
-label{display:block;margin-top:15px;font-size:14px;font-weight:bold}
-select{width:100%;padding:13px;border:1px solid #d8e0ed;border-radius:10px;background:white;font-size:15px;margin-top:8px;color:#172b4d}
-button{width:100%;padding:14px;border:0;border-radius:11px;background:#123b70;color:white;font-size:16px;font-weight:bold;margin-top:18px}
-.note{margin:16px;padding:15px;background:#fff8e8;border-radius:12px;color:#75551c;font-size:13px;line-height:1.7}
-#result{display:none;margin:16px;padding:16px;background:#e8f5ed;border-radius:12px;line-height:1.7}
-footer{text-align:center;padding:22px;color:#758197;font-size:12px}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:Arial,"Noto Sans Devanagari",sans-serif
+}
+header{
+background:linear-gradient(120deg,#123b70,#1e568e);
+color:white;
+padding:17px 18px 20px;
+border-radius:0 0 25px 25px;
+position:sticky;
+top:0;
+z-index:5;
+box-shadow:0 4px 18px #102e501c
+}
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px
+}
+.logo{
+width:48px;
+height:48px;
+border-radius:50%;
+background:white;
+color:var(--blue);
+display:grid;
+place-items:center;
+font-size:27px
+}
+.brand h1{font-size:23px;margin:0}
+.brand p{font-size:11px;margin:3px 0 0}
+.menuBtn{
+background:#ffffff20;
+border:1px solid #ffffff55;
+color:white;
+border-radius:10px;
+padding:9px 12px;
+font-size:20px;
+width:auto;
+margin:0
+}
+nav{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding-top:14px;
+scrollbar-width:none
+}
+nav button{
+white-space:nowrap;
+width:auto;
+margin:0;
+padding:9px 12px;
+border:1px solid #ffffff40;
+background:#ffffff14;
+color:white;
+border-radius:20px;
+font-size:13px
+}
+nav button.active{
+background:white;
+color:var(--blue);
+font-weight:bold
+}
+main{
+max-width:900px;
+margin:auto;
+padding:16px 14px 90px
+}
+.page{display:none}
+.page.active{display:block}
+.welcome{padding:20px 4px 13px}
+h2{font-size:23px;margin:5px 0 10px}
+p{line-height:1.65}
+.muted{color:var(--muted)}
+.hero{
+padding:22px;
+border-radius:19px;
+background:linear-gradient(120deg,#dfedff,#fff1d9);
+margin:7px 0 20px
+}
+.hero h2{color:var(--blue);font-size:24px}
+.hero p{margin-bottom:0;color:#4b5b72}
+.sectionTitle{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:23px 2px 12px
+}
+.sectionTitle h3{margin:0;font-size:19px}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px
+}
+.card{
+background:white;
+border:1px solid #edf0f6;
+border-radius:17px;
+padding:16px;
+box-shadow:0 4px 15px #18385b0a
+}
+.feature{min-height:150px}
+.emoji{font-size:28px}
+.card h3{margin:9px 0 6px;font-size:17px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.card button,.primary,.secondary,.danger{
+width:100%;
+border:0;
+border-radius:11px;
+padding:12px 14px;
+font-weight:bold;
+margin-top:12px;
+font-size:14px
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf1fb;color:var(--blue)}
+.danger{background:#fff0ef;color:#a33b36}
+.panel{
+background:white;
+border-radius:18px;
+padding:18px;
+margin:14px 0;
+border:1px solid #edf0f6
+}
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin:13px 0 7px
+}
+select,input,textarea{
+width:100%;
+padding:13px;
+border:1px solid #d8e0ed;
+border-radius:11px;
+background:white;
+font-size:15px;
+color:var(--ink)
+}
+textarea{min-height:90px;resize:vertical}
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+.notice{
+padding:13px;
+border-radius:12px;
+background:#fff8e8;
+color:#75551c;
+font-size:13px;
+line-height:1.6;
+margin:14px 0
+}
+.success{background:#e9f6ee;color:#256442}
+.game{
+background:linear-gradient(135deg,#142f59,#27649a);
+color:white;
+border-radius:18px;
+padding:19px;
+margin:12px 0
+}
+.game p{color:#e0eaf7}
+.game .primary{background:#ffc65d;color:#26364b}
+.pill{
+display:inline-block;
+background:#edf3fc;
+color:var(--blue);
+padding:6px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+margin:3px
+}
+.stat{
+font-size:25px;
+font-weight:bold;
+color:var(--blue)
+}
+.statbox{
+background:#f5f8fd;
+padding:13px;
+border-radius:12px
+}
+.listitem{
+padding:12px 0;
+border-bottom:1px solid var(--line)
+}
+.listitem:last-child{border:0}
+.progress{
+height:9px;
+border-radius:9px;
+background:#e7edf5;
+overflow:hidden;
+margin-top:7px
+}
+.progress span{
+display:block;
+height:100%;
+background:#2b8a62;
+width:35%
+}
+.small{font-size:12px;color:var(--muted)}
+footer{
+text-align:center;
+padding:24px 12px;
+color:#7c899c;
+font-size:12px
+}
+button{cursor:pointer}
+button:focus,input:focus,select:focus,textarea:focus{
+outline:2px solid #9dbce8;
+outline-offset:1px
+}
+.hidden{display:none!important}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feature{min-height:170px}
+main{padding-left:22px;padding-right:22px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="brand">
-<div class="logo">📖</div>
-<div>
-<h1>ज्ञानधारा</h1>
-<p>हर घर तक ज्ञान की धारा</p>
-</div>
-</div>
+ <div class="top">
+  <div class="brand">
+   <div class="logo">📖</div>
+   <div>
+    <h1>ज्ञानधारा</h1>
+    <p>हर घर तक ज्ञान की धारा</p>
+   </div>
+  </div>
+  <button class="menuBtn" onclick="toggleNav()" aria-label="मेन्यू">☰</button>
+ </div>
+
+ <nav id="nav">
+  <button class="active" data-page="home" onclick="showPage('home',this)">🏠 होम</button>
+  <button data-page="study" onclick="showPage('study',this)">📚 पढ़ाई</button>
+  <button data-page="games" onclick="showPage('games',this)">🎮 गेम वर्ल्ड</button>
+  <button data-page="tests" onclick="showPage('tests',this)">✍️ टेस्ट</button>
+  <button data-page="parents" onclick="showPage('parents',this)">👨‍👩‍👧 पेरेंट्स</button>
+  <button data-page="teacher" onclick="showPage('teacher',this)">👩‍🏫 टीचर</button>
+  <button data-page="account" onclick="showPage('account',this)">👤 अकाउंट</button>
+ </nav>
 </header>
 
-<section class="welcome">
-<h2>नमस्ते विद्यार्थी! 👋</h2>
-<p>आपकी सीखने की नई यात्रा में आपका स्वागत है। आइए, आज कुछ नया सीखते हैं।</p>
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="welcome">
+  <h2>नमस्ते विद्यार्थी! 👋</h2>
+  <p class="muted">आपकी सीखने की नई यात्रा में आपका स्वागत है। आइए, आज कुछ नया सीखते हैं।</p>
+ </div>
+
+ <div class="hero">
+  <h2>सीखना अब होगा आसान!</h2>
+  <p>कहानियों, उदाहरणों, खेल और आसान भाषा के साथ पढ़ाई कीजिए। हर दिन कुछ नया सीखिए।</p>
+ </div>
+
+ <div class="sectionTitle">
+  <h3>ज्ञानधारा में आपका स्वागत है</h3>
+ </div>
+
+ <div class="grid">
+  <div class="card feature">
+   <div class="emoji">🤖</div>
+   <h3>AI टीचर</h3>
+   <p>आसान भाषा में पढ़ाई और सवाल पूछने का अभ्यास।</p>
+   <button class="secondary" onclick="showPage('study')">खोलें</button>
+  </div>
+
+  <div class="card feature">
+   <div class="emoji">📚</div>
+   <h3>मेरी किताबें</h3>
+   <p>बोर्ड, कक्षा और विषय के अनुसार पढ़ाई।</p>
+   <button class="secondary" onclick="showPage('study')">खोलें</button>
+  </div>
+
+  <div class="card feature">
+   <div class="emoji">🎮</div>
+   <h3>गेम वर्ल्ड</h3>
+   <p>मिशन और चुनौतियों के साथ सीखें।</p>
+   <button class="secondary" onclick="showPage('games')">खेलें</button>
+  </div>
+
+  <div class="card feature">
+   <div class="emoji">🏆</div>
+   <h3>मेरी प्रगति</h3>
+   <p>डेमो प्रगति और उपलब्धियाँ देखें।</p>
+   <button class="secondary" onclick="showPage('parents')">देखें</button>
+  </div>
+ </div>
+
+ <div class="notice">
+  💡 ज्ञानधारा का विश्वास: हर बच्चा सीख सकता है। पढ़ाई के बीच आराम करना और स्क्रीन से ब्रेक लेना भी जरूरी है।
+ </div>
 </section>
 
-<section class="hero">
-<h2>सीखना अब होगा आसान!</h2>
-<p>कहानियों, उदाहरणों, खेल और आसान भाषा के साथ पढ़ाई कीजिए। हर सवाल पूछिए, हर दिन कुछ नया सीखिए।</p>
+<!-- STUDY -->
+<section class="page" id="study">
+ <h2>📚 मेरी पढ़ाई</h2>
+ <p class="muted">अपना बोर्ड और कक्षा चुनकर सीखने का डेमो शुरू करें।</p>
+
+ <div class="panel">
+  <label for="board">शिक्षा बोर्ड</label>
+  <select id="board">
+   <option value="">बोर्ड चुनें</option>
+   <option>बिहार बोर्ड (BSEB)</option>
+   <option>CBSE</option>
+   <option>ICSE</option>
+   <option>ISC</option>
+   <option>UP Board</option>
+   <option>झारखंड बोर्ड (JAC)</option>
+   <option>मध्य प्रदेश बोर्ड</option>
+   <option>राजस्थान बोर्ड</option>
+   <option>महाराष्ट्र बोर्ड</option>
+   <option>पश्चिम बंगाल बोर्ड</option>
+   <option>NIOS</option>
+   <option>अन्य बोर्ड</option>
+  </select>
+
+  <label for="class">कक्षा</label>
+  <select id="class">
+   <option value="">कक्षा चुनें</option>
+   <option>कक्षा 1</option>
+   <option>कक्षा 2</option>
+   <option>कक्षा 3</option>
+   <option>कक्षा 4</option>
+   <option>कक्षा 5</option>
+   <option>कक्षा 6</option>
+   <option>कक्षा 7</option>
+   <option>कक्षा 8</option>
+   <option>कक्षा 9</option>
+   <option>कक्षा 10</option>
+   <option>कक्षा 11</option>
+   <option>कक्षा 12</option>
+  </select>
+
+  <button class="primary" onclick="selectStudy()">मेरी पढ़ाई शुरू करें</button>
+  <div id="studyResult" class="notice hidden"></div>
+ </div>
+
+ <div class="sectionTitle"><h3>पढ़ाई के साधन</h3></div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🤖</div>
+   <h3>AI टीचर</h3>
+   <p>अपना सवाल लिखें और सीखने का तरीका चुनें।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📖</div>
+   <h3>अध्याय</h3>
+   <p>विषय और अध्याय जोड़ने का स्थान।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🎧</div>
+   <h3>सुनकर सीखें</h3>
+   <p>ऑडियो पाठ जोड़ने का स्थान।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📝</div>
+   <h3>अभ्यास</h3>
+   <p>अध्याय के बाद अभ्यास करें।</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>AI टीचर से सवाल पूछें</h3>
+  <p class="small">यह अभी केवल इंटरफेस डेमो है; असली AI जवाब जोड़ने के लिए सुरक्षित सर्वर कनेक्शन चाहिए।</p>
+  <textarea id="question" placeholder="अपना पढ़ाई से जुड़ा सवाल लिखें..."></textarea>
+  <button class="primary" onclick="askDemo()">सवाल भेजें</button>
+  <div id="answer" class="notice hidden"></div>
+ </div>
 </section>
 
-<section class="section">
-<h3>आपकी पढ़ाई के लिए</h3>
-<div class="grid">
-<div class="tile"><div class="emoji">🤖</div><h3>AI टीचर</h3><p>आसान भाषा में सवालों के जवाब और पढ़ाई।</p></div>
-<div class="tile"><div class="emoji">📚</div><h3>मेरी किताबें</h3><p>विषय और अध्याय के अनुसार पढ़ाई।</p></div>
-<div class="tile"><div class="emoji">✍️</div><h3>टेस्ट और क्विज</h3><p>सीखी हुई बातों का अभ्यास।</p></div>
-<div class="tile"><div class="emoji">🏆</div><h3>मेरी प्रगति</h3><p>अपनी पढ़ाई की प्रगति देखिए।</p></div>
-</div>
+<!-- GAME WORLD -->
+<section class="page" id="games">
+ <h2>🎮 GyaanDhara Game World</h2>
+ <p class="muted">खेल के जरिए सीखने का शुरुआती डेमो। हर मिशन के बाद सही उत्तर समझें।</p>
+
+ <div class="game">
+  <span class="pill">सीखो + खेलो</span>
+  <h2 style="color:white">ज्ञान की खोज: मिशन 1</h2>
+  <p>एक छोटा सवाल हल कीजिए और अपना पहला स्टार पाइए।</p>
+  <button class="primary" onclick="startMission()">मिशन शुरू करें</button>
+ </div>
+
+ <div class="panel" id="missionBox">
+  <h3>🌟 मिशन चुनें</h3>
+  <div class="listitem">🧩 गणित पहेली <span class="pill">जल्द आ रहा है</span></div>
+  <div class="listitem">🌍 विज्ञान खोज <span class="pill">जल्द आ रहा है</span></div>
+  <div class="listitem">📚 कहानी मिशन <span class="pill">जल्द आ रहा है</span></div>
+  <div class="listitem">🧠 याददाश्त चुनौती <span class="pill">जल्द आ रहा है</span></div>
+ </div>
+
+ <div class="notice">
+  गेम छोटे सीखने वाले सत्रों के लिए होंगे। लगातार खेलने के बजाय बीच-बीच में ब्रेक लें।
+ </div>
 </section>
 
-<section class="board">
-<h3>अपनी पढ़ाई चुनिए</h3>
+<!-- TESTS -->
+<section class="page" id="tests">
+ <h2>✍️ टेस्ट और क्विज</h2>
+ <p class="muted">एक छोटा सामान्य ज्ञान अभ्यास करें।</p>
 
-<label for="boardSelect">अपना शिक्षा बोर्ड चुनिए</label>
-<select id="boardSelect">
-<option value="">बोर्ड चुनें</option>
-<option>बिहार बोर्ड (BSEB)</option>
-<option>CBSE</option>
-<option>ICSE</option>
-<option>ISC</option>
-<option>UP Board</option>
-<option>झारखंड बोर्ड (JAC)</option>
-<option>मध्य प्रदेश बोर्ड</option>
-<option>राजस्थान बोर्ड</option>
-<option>महाराष्ट्र बोर्ड</option>
-<option>पश्चिम बंगाल बोर्ड</option>
-<option>NIOS</option>
-<option>अन्य बोर्ड</option>
-</select>
+ <div class="panel" id="quiz">
+  <h3>प्रश्न 1: भारत की राजधानी क्या है?</h3>
 
-<label for="classSelect">अपनी कक्षा चुनिए</label>
-<select id="classSelect">
-<option value="">कक्षा चुनें</option>
-<option>कक्षा 1</option>
-<option>कक्षा 2</option>
-<option>कक्षा 3</option>
-<option>कक्षा 4</option>
-<option>कक्षा 5</option>
-<option>कक्षा 6</option>
-<option>कक्षा 7</option>
-<option>कक्षा 8</option>
-<option>कक्षा 9</option>
-<option>कक्षा 10</option>
-<option>कक्षा 11</option>
-<option>कक्षा 12</option>
-</select>
+  <label>
+   <input type="radio" name="q1" value="a" style="width:auto">
+   मुंबई
+  </label>
 
-<button onclick="startLearning()">पढ़ाई शुरू करें</button>
+  <label>
+   <input type="radio" name="q1" value="b" style="width:auto">
+   नई दिल्ली
+  </label>
+
+  <label>
+   <input type="radio" name="q1" value="c" style="width:auto">
+   पटना
+  </label>
+
+  <button class="primary" onclick="checkQuiz()">उत्तर जाँचें</button>
+  <div id="quizResult" class="notice hidden"></div>
+ </div>
+
+ <div class="panel">
+  <h3>🗓️ अभ्यास योजना</h3>
+  <p>आज का छोटा लक्ष्य चुनें।</p>
+  <label><input type="checkbox" style="width:auto"> एक विषय पढ़ना</label>
+  <label><input type="checkbox" style="width:auto"> पाँच सवाल हल करना</label>
+  <label><input type="checkbox" style="width:auto"> सीखे हुए पाठ को दोहराना</label>
+ </div>
 </section>
 
-<div id="result"></div>
+<!-- PARENTS -->
+<section class="page" id="parents">
+ <h2>👨‍👩‍👧 पेरेंट्स डैशबोर्ड</h2>
+ <p class="muted">यह केवल नमूना स्क्रीन है। अभी किसी बच्चे का असली रिकॉर्ड सेव नहीं होता।</p>
 
-<div class="note">
-💡 <b>ज्ञानधारा का विश्वास:</b> हर बच्चा सीख सकता है। जरूरत है सही तरीके और सही मार्गदर्शन की।
-</div>
+ <div class="grid">
+  <div class="statbox">
+   <div class="small">डेमो सीखने का समय</div>
+   <div class="stat">25 मिनट</div>
+  </div>
+  <div class="statbox">
+   <div class="small">डेमो अभ्यास</div>
+   <div class="stat">3</div>
+  </div>
+  <div class="statbox">
+   <div class="small">डेमो उपस्थिति</div>
+   <div class="stat">—</div>
+  </div>
+  <div class="statbox">
+   <div class="small">अगली मीटिंग</div>
+   <div class="stat">तय नहीं</div>
+  </div>
+ </div>
 
-<footer>© ज्ञानधारा | हर घर तक ज्ञान की धारा</footer>
+ <div class="panel">
+  <h3>📈 सीखने की प्रगति (उदाहरण)</h3>
+  <p>गणित</p>
+  <div class="progress"><span style="width:65%"></span></div>
+  <p>विज्ञान</p>
+  <div class="progress"><span style="width:45%"></span></div>
+  <p>भाषा</p>
+  <div class="progress"><span style="width:80%"></span></div>
+  <p class="small">ये काल्पनिक डेमो आँकड़े हैं, वास्तविक बच्चे की रिपोर्ट नहीं।</p>
+ </div>
+
+ <div class="panel">
+  <h3>🗓️ टीचर मीटिंग अनुरोध</h3>
+  <label for="meetingDate">पसंदीदा तारीख</label>
+  <input type="date" id="meetingDate">
+
+  <label for="meetingNote">मीटिंग का विषय</label>
+  <textarea id="meetingNote" placeholder="उदाहरण: पढ़ाई की प्रगति पर चर्चा"></textarea>
+
+  <button class="primary" onclick="meetingDemo()">डेमो अनुरोध तैयार करें</button>
+  <div id="meetingResult" class="notice hidden"></div>
+ </div>
+
+ <div class="notice">
+  बच्चों की वास्तविक प्रगति, उपस्थिति और संपर्क विवरण केवल अभिभावक की अनुमति, सुरक्षित लॉगिन और उचित डेटा सुरक्षा के बाद ही जोड़े जाएँगे।
+ </div>
+</section>
+
+<!-- TEACHER -->
+<section class="page" id="teacher">
+ <h2>👩‍🏫 टीचर कॉर्नर</h2>
+ <p class="muted">शिक्षक सुविधाओं का डेमो।</p>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">📋</div>
+   <h3>क्लास योजना</h3>
+   <p>पाठ और गतिविधियों की योजना।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📝</div>
+   <h3>असाइनमेंट</h3>
+   <p>अभ्यास कार्य तैयार करने का स्थान।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📅</div>
+   <h3>अटेंडेंस</h3>
+   <p>अभी डेमो; वास्तविक रिकॉर्ड बाद में।</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🤝</div>
+   <h3>पेरेंट मीटिंग</h3>
+   <p>अभिभावक बैठक की योजना।</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>📢 क्लास घोषणा (डेमो)</h3>
+  <textarea id="announcement" placeholder="क्लास के लिए घोषणा लिखें..."></textarea>
+  <button class="secondary" onclick="announcementDemo()">पूर्वावलोकन</button>
+  <div id="announcementResult" class="notice hidden"></div>
+ </div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="page" id="account">
+ <h2>👤 अकाउंट</h2>
+ <p class="muted">Firebase ईमेल/पासवर्ड साइन-इन का शुरुआती डेमो।</p>
+
+ <div class="panel">
+  <p class="small">सिर्फ अपने या अभिभावक द्वारा अधिकृत ईमेल का उपयोग करें। बच्चों के लिए अकाउंट बनाते समय अभिभावक की मदद जरूरी है।</p>
+
+  <label for="email">ईमेल</label>
+  <input id="email" type="email" autocomplete="email" placeholder="अपना ईमेल">
+
+  <label for="password">पासवर्ड</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड">
+
+  <div class="row">
+   <button class="primary" onclick="authAction('login')">लॉगिन</button>
+   <button class="secondary" onclick="authAction('signup')">अकाउंट बनाएँ</button>
+  </div>
+
+  <button class="danger" onclick="authAction('logout')">लॉगआउट</button>
+  <div id="authStatus" class="notice">Firebase कनेक्शन जाँचने के लिए लॉगिन या अकाउंट बनाएँ।</div>
+ </div>
+
+ <div class="notice">
+  सुरक्षा: Firebase API key वेबसाइट में दिखना सामान्य है, लेकिन इसे Google Cloud में अपनी वेबसाइट तक सीमित करें। Firestore के नियम कभी भी सार्वजनिक read/write पर न रखें।
+ </div>
+</section>
+
+<footer>
+ © ज्ञानधारा | हर घर तक ज्ञान की धारा<br>
+ सीखें • समझें • आगे बढ़ें
+</footer>
+
+</main>
 
 <script>
-function startLearning(){
-const board=document.getElementById('boardSelect').value;
-const studentClass=document.getElementById('classSelect').value;
-const result=document.getElementById('result');
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target) target.classList.add('active');
 
-if(!board){
-alert('कृपया अपना बोर्ड चुनें।');
-return;
-}
-if(!studentClass){
-alert('कृपया अपनी कक्षा चुनें।');
-return;
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-result.style.display='block';
-result.innerHTML='<b>आपका चयन सफल रहा!</b><br>बोर्ड: '+board+'<br>कक्षा: '+studentClass+'<br><br>अब इस बोर्ड और कक्षा का सही पाठ्यक्रम जोड़ने का अगला चरण बाकी है।';
-result.scrollIntoView({behavior:'smooth'});
+function toggleNav(){
+ document.getElementById('nav').classList.toggle('hidden');
+}
+
+function selectStudy(){
+ const b=document.getElementById('board').value;
+ const c=document.getElementById('class').value;
+ const r=document.getElementById('studyResult');
+
+ r.classList.remove('hidden');
+
+ if(!b||!c){
+  r.textContent='कृपया बोर्ड और कक्षा दोनों चुनें।';
+  return;
+ }
+
+ r.textContent='आपका चयन: '+b+' — '+c+'. अब इस बोर्ड और कक्षा का सत्यापित पाठ्यक्रम जोड़ना अगला चरण है।';
+}
+
+function askDemo(){
+ const q=document.getElementById('question').value.trim();
+ const a=document.getElementById('answer');
+
+ a.classList.remove('hidden');
+
+ a.textContent=q
+ ?'आपका सवाल डेमो में दर्ज हुआ। असली AI टीचर का जवाब पाने के लिए सुरक्षित AI सर्वर कनेक्शन जोड़ना बाकी है।'
+ :'पहले अपना सवाल लिखें।';
+}
+
+function startMission(){
+ const box=document.getElementById('missionBox');
+
+ box.innerHTML=`
+ <h3>🌟 मिशन 1: आसान गणित</h3>
+ <p>रीना के पास 3 आम हैं। उसे 2 आम और मिले। अब उसके पास कुल कितने आम हैं?</p>
+ <button class="secondary" onclick="missionAnswer(4)">4 आम</button>
+ <button class="secondary" onclick="missionAnswer(5)">5 आम</button>
+ <button class="secondary" onclick="missionAnswer(6)">6 आम</button>
+ <div id="missionResult" class="notice hidden"></div>
+ `;
+}
+
+function missionAnswer(n){
+ const r=document.getElementById('missionResult');
+ r.classList.remove('hidden');
+
+ r.textContent=n===5
+ ?'शाबाश! सही जवाब 5 है। 3 + 2 = 5. आपने एक स्टार अर्जित किया (डेमो)।'
+ :'फिर कोशिश करें। 3 आम + 2 आम = कुल 5 आम।';
+}
+
+function checkQuiz(){
+ const v=document.querySelector('input[name="q1"]:checked');
+ const r=document.getElementById('quizResult');
+
+ r.classList.remove('hidden');
+
+ r.textContent=!v
+ ?'कृपया एक विकल्प चुनें।'
+ :v.value==='b'
+ ?'बिल्कुल सही! भारत की राजधानी नई दिल्ली है।'
+ :'अभी सही उत्तर नई दिल्ली है। कोशिश जारी रखें!';
+}
+
+function meetingDemo(){
+ const d=document.getElementById('meetingDate').value;
+ const n=document.getElementById('meetingNote').value.trim();
+ const r=document.getElementById('meetingResult');
+
+ r.classList.remove('hidden');
+
+ r.textContent=d&&n
+ ?'डेमो अनुरोध तैयार है: '+d+' — '+n+'. यह अभी शिक्षक को भेजा नहीं गया है।'
+ :'कृपया तारीख और विषय दोनों भरें।';
+}
+
+function announcementDemo(){
+ const t=document.getElementById('announcement').value.trim();
+ const r=document.getElementById('announcementResult');
+
+ r.classList.remove('hidden');
+ r.textContent=t?'पूर्वावलोकन: '+t:'पहले घोषणा लिखें।';
 }
 </script>
+
+<!-- FIREBASE AUTHENTICATION -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAOrWXq6Dd0mQXEwLJa3QBrnT2UTR573HQ",
+ authDomain: "gyaandhara-2dbc6.firebaseapp.com",
+ projectId: "gyaandhara-2dbc6",
+ storageBucket: "gyaandhara-2dbc6.firebasestorage.app",
+ messagingSenderId: "631870592089",
+ appId: "1:631870592089:web:11cd70b0c83c674e4b8d48"
+};
+
+const statusBox=document.getElementById("authStatus");
+
+try{
+ const app=initializeApp(firebaseConfig);
+ const auth=getAuth(app);
+
+ onAuthStateChanged(auth,user=>{
+  if(statusBox){
+   statusBox.textContent=user
+   ?"लॉगिन है: "+user.email
+   :"अभी कोई यूज़र लॉगिन नहीं है।";
+  }
+ });
+
+ window.authAction=async function(action){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  try{
+   if(action==="logout"){
+    await signOut(auth);
+    statusBox.textContent="लॉगआउट हो गया।";
+    return;
+   }
+
+   if(!email||!password){
+    statusBox.textContent="ईमेल और पासवर्ड भरें।";
+    return;
+   }
+
+   if(password.length<6){
+    statusBox.textContent="पासवर्ड कम-से-कम 6 अक्षरों का होना चाहिए।";
+    return;
+   }
+
+   if(action==="signup"){
+    await createUserWithEmailAndPassword(auth,email,password);
+    statusBox.textContent="अकाउंट बन गया और लॉगिन हो गया।";
+   }else{
+    await signInWithEmailAndPassword(auth,email,password);
+    statusBox.textContent="लॉगिन सफल रहा।";
+   }
+
+  }catch(e){
+   const messages={
+    "auth/email-already-in-use":"इस ईमेल से अकाउंट पहले से मौजूद है।",
+    "auth/invalid-email":"ईमेल सही नहीं है।",
+    "auth/invalid-credential":"ईमेल या पासवर्ड जाँचें।",
+    "auth/weak-password":"दूसरा मजबूत पासवर्ड चुनें।",
+    "auth/operation-not-allowed":"Firebase में Email/Password sign-in चालू करना बाकी है।",
+    "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें।"
+   };
+
+   statusBox.textContent=messages[e.code]||"अभी लॉगिन पूरा नहीं हुआ। त्रुटि: "+e.code;
+  }
+ };
+
+}catch(e){
+ statusBox.textContent="Firebase SDK लोड नहीं हो पाया। इंटरनेट और Firebase config जाँचें।";
+
+ window.authAction=()=>{
+  statusBox.textContent="Firebase कनेक्शन उपलब्ध नहीं है।";
+ };
+}
+</script>
+
 </body>
 </html>
